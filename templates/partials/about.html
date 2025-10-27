@@ -1,0 +1,11 @@
+<section class="mt-10 bg-gradient-to-b from-white via-amber-50 to-white relative overflow-hidden" style="background: linear-gradient(to bottom, white, var(--about-mid), white);">
+  <div class="{{ container_class }} px-4 md:pl-6 lg:pl-10 grid grid-cols-1 md:grid-cols-2 gap-8 items-center py-10" style="min-height: var(--about-h); --about-img-ofs: {{ homepage.about_image_offset|default:0 }}%; --about-text-ofs: {{ homepage.about_text_offset|default:0 }}%; max-width: var(--site-max-w); width: {{ design.about_width_percent|default:100 }}%;">
+    <div class="w-full flex items-center justify-center" style="height: calc(var(--about-h)); transform: translateX(var(--about-img-ofs));">
+      <img src="{% if homepage.about_image %}{{ homepage.about_image.url }}{% else %}/static/images/design/about.jpg{% endif %}" alt="Over ons" class="max-w-full max-h-full object-contain rounded">
+    </div>
+    <div class="w-full" style="transform: translateX(var(--about-text-ofs));">
+      <h2 class="text-3xl font-serif font-semibold mb-3">{{ homepage.about_title|default:'Over ons' }}</h2>
+      <p class="text-gray-700 leading-relaxed">{{ homepage.about_text|default:'Wij fokken gezonde en sociale katten en kittens in een liefdevolle omgeving.' }}</p>
+    </div>
+  </div>
+</section>

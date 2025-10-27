@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% load socialaccount %}
+{% block title %}Inloggen - Magic Meow{% endblock %}
+{% block content %}
+<h1 class="text-2xl font-bold mb-4">Inloggen</h1>
+<form method="post" action="{% url 'account_login' %}" class="space-y-4 max-w-md">
+  {% csrf_token %}
+  {{ form.non_field_errors }}
+  <div>
+    <label class="block text-sm font-medium mb-1" for="id_login">E-mailadres</label>
+    {{ form.login }}
+  </div>
+  <div>
+    <label class="block text-sm font-medium mb-1" for="id_password">Wachtwoord</label>
+    {{ form.password }}
+  </div>
+  <div class="flex items-center justify-between">
+    <label class="inline-flex items-center space-x-2">{{ form.remember }}<span>Onthoud mij</span></label>
+    <a class="text-sm text-blue-600" href="{% url 'account_reset_password' %}">Wachtwoord vergeten?</a>
+  </div>
+  <button class="px-5 py-2 bg-blue-600 text-white rounded hover:bg-blue-700" type="submit">Inloggen</button>
+  <p class="text-sm mt-2">Nog geen account? <a class="text-blue-600" href="{% url 'account_signup' %}">Registreren</a></p>
+</form>
+{% if advanced and advanced.captcha_enabled %}
+  <input type="hidden" name="g-recaptcha-response" id="id_grecaptcha_login">
+  <script src="https://www.google.com/recaptcha/api.js?render={{ advanced.captcha_site_key|default:'' }}"></script>
+  <script>
+    (function(){
+      var key = '{{ advanced.captcha_site_key|default:"" }}';
+      if(!key) return;
+      grecaptcha.ready(function(){ grecaptcha.execute(key, {action:'login'}).then(function(token){
+        var el = document.getElementById('id_grecaptcha_login'); if(el) el.value = token;
+      });});
+    })();
+  </script>
+{% endif %}
+{% if advanced and advanced.google_enabled %}
+  <div class="mt-6 max-w-md">
+    <a href="{% provider_login_url 'google' %}" class="inline-flex items-center gap-2 px-4 py-2 rounded bg-red-600 hover:bg-red-700 text-white">
+      <span>Inloggen met Google</span>
+    </a>
+  </div>
+{% endif %}
+{% endblock %}

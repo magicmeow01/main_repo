@@ -1,0 +1,14 @@
+{% extends "admin/change_form.html" %}
+{% load i18n admin_urls %}
+
+{% block object-tools-items %}
+  {{ block.super }}
+  {% if original.pk %}
+    <li>
+      <a class="historylink" href="{% url 'admin:cattery_homepage_reset_sizes' original.pk %}">
+        Herstel standaardgroottes
+      </a>
+    </li>
+  {% endif %}
+{% endblock %}
+

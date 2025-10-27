@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Magic Meow{% endblock %}</title>
+  <link rel="stylesheet" href="/static/css/tailwind.css">
+</head>
+<body class="min-h-screen flex flex-col bg-gray-50 text-gray-900" style="--site-max-w: {{ design.global_max_width|default:1200 }}px;">
+  {% include "partials/toasts.html" %}
+  {% include "partials/header.html" %}
+  <main class="flex-1 {{ container_class|default:'container mx-auto' }} px-4 py-6">
+    {% block content %}{% endblock %}
+  </main>
+  {% include "partials/footer.html" %}
+</body>
+</html>

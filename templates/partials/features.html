@@ -1,0 +1,19 @@
+<section class="mt-0 bg-gradient-to-b from-white via-amber-50 to-white" style="background: linear-gradient(to bottom, white, var(--features-mid), white);">
+  <div class="{{ container_class }} px-4 grid grid-cols-1 md:grid-cols-3 gap-8 text-center" style="padding-top: var(--features-py); padding-bottom: var(--features-py); max-width: var(--site-max-w); width: {{ design.features_width_percent|default:100 }}%;">
+    <div>
+      <div class="text-3xl mb-3">{{ homepage.feature1_icon|default:'❤️' }}</div>
+      <h3 class="text-xl font-semibold">{{ homepage.feature1_title|default:'Onze passie' }}</h3>
+      <p class="text-gray-600">{{ homepage.feature1_text|default:'We hebben een diepe liefde voor raszuivere katten.' }}</p>
+    </div>
+    <div>
+      <div class="text-3xl mb-3">{{ homepage.feature2_icon|default:'🧬' }}</div>
+      <h3 class="text-xl font-semibold">{{ homepage.feature2_title|default:'Gezonde lijnen' }}</h3>
+      <p class="text-gray-600">{{ homepage.feature2_text|default:'Kittens worden zorgvuldig gesocialiseerd en verzorgd.' }}</p>
+    </div>
+    <div>
+      <div class="text-3xl mb-3">{{ homepage.feature3_icon|default:'🏠' }}</div>
+      <h3 class="text-xl font-semibold">{{ homepage.feature3_title|default:'Veilige herplaatsing' }}</h3>
+      <p class="text-gray-600">{{ homepage.feature3_text|default:'Wij zorgen dat onze kittens een liefdevol thuis krijgen.' }}</p>
+    </div>
+  </div>
+  </section>

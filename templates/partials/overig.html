@@ -1,0 +1,12 @@
+<section class="mt-10">
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start {{ container_class }} md:pl-6 lg:pl-10" style="max-width: var(--site-max-w); width: {{ design.overig_width_percent|default:100 }}%;">
+    <div class="lg:col-span-2">
+      {% if show_extra %}
+        {% include "partials/cat_listing_extra.html" with cats=cats_extra %}
+      {% endif %}
+    </div>
+    <aside>
+      {% include "partials/selection_panel.html" with cats=selection_list %}
+    </aside>
+  </div>
+</section>

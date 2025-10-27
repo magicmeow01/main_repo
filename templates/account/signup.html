@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Registreren - Magic Meow{% endblock %}
+{% block content %}
+<h1 class="text-2xl font-bold mb-4">Registreren</h1>
+<form method="post" action="{% url 'account_signup' %}" class="space-y-4 max-w-md">
+  {% csrf_token %}
+  {{ form.non_field_errors }}
+  <div>
+    <label class="block text-sm font-medium mb-1" for="id_email">E-mailadres</label>
+    {{ form.email }}
+  </div>
+  <div>
+    <label class="block text-sm font-medium mb-1" for="id_password1">Wachtwoord</label>
+    {{ form.password1 }}
+  </div>
+  <div>
+    <label class="block text-sm font-medium mb-1" for="id_password2">Bevestig wachtwoord</label>
+    {{ form.password2 }}
+  </div>
+  <button class="px-5 py-2 bg-blue-600 text-white rounded hover:bg-blue-700" type="submit">Account aanmaken</button>
+  <p class="text-sm mt-2">Al een account? <a class="text-blue-600" href="{% url 'account_login' %}">Inloggen</a></p>
+</form>
+{% if advanced and advanced.captcha_enabled %}
+  <input type="hidden" name="g-recaptcha-response" id="id_grecaptcha_signup">
+  <script src="https://www.google.com/recaptcha/api.js?render={{ advanced.captcha_site_key|default:'' }}"></script>
+  <script>
+    (function(){
+      var key = '{{ advanced.captcha_site_key|default:"" }}';
+      if(!key) return;
+      grecaptcha.ready(function(){ grecaptcha.execute(key, {action:'signup'}).then(function(token){
+        var el = document.getElementById('id_grecaptcha_signup'); if(el) el.value = token;
+      });});
+    })();
+  </script>
+{% endif %}
+{% endblock %}

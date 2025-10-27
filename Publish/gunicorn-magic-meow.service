@@ -1,0 +1,27 @@
+[Unit]
+Description=Gunicorn for Magic Meow Django site
+After=network.target
+
+[Service]
+User=magicmeow
+Group=www-data
+WorkingDirectory=/srv/magic-meow
+EnvironmentFile=/srv/magic-meow/.env
+Environment=DJANGO_SETTINGS_MODULE=config.settings
+RuntimeDirectory=gunicorn-magic-meow
+RuntimeDirectoryMode=0755
+ExecStart=/srv/magic-meow/.venv/bin/gunicorn \
+  --workers=3 \
+  --threads=2 \
+  --timeout=60 \
+  --bind=unix:/run/gunicorn-magic-meow/gunicorn.sock \
+  --access-logfile=- \
+  --error-logfile=- \
+  config.wsgi:application
+ExecReload=/bin/kill -s HUP $MAINPID
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
+

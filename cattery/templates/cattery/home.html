@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}{{ homepage.page_title|default:'Startpagina - Magic Meow' }}{% endblock %}
+{% block content %}
+  <div style="--site-max-w: {{ design.global_max_width|default:1200 }}px; --hero-h: {{ homepage.hero_min_height|default:480 }}px; --features-py: {{ homepage.features_padding_y|default:64 }}px; --about-h: {{ homepage.about_min_height|default:560 }}px; --accent: {{ design.accent }}; --accent-light: {{ design.accent_light }}; --accent-mid: {{ design.accent_mid }}; --hero-from: {{ design.hero_from_color }}; --hero-to: {{ design.hero_to_color }}; --features-mid: {{ design.features_mid_color }}; --about-mid: {{ design.about_mid_color }};">
+    {% for sec in section_order %}
+      {% if sec == 'hero' %}
+        <div class="bg-gradient-to-b rounded-b-lg pb-0" style="background: linear-gradient(to bottom, var(--hero-from), var(--hero-to)); margin-top: -{{ design.hero_header_overlap_px|default:64 }}px;">
+          {% include "partials/hero.html" %}
+        </div>
+      {% elif sec == 'features' %}
+        {% include "partials/features.html" with container_class=container_class %}
+      {% elif sec == 'cats' %}
+        {% include "partials/cats_primary.html" with cats=carousel_cats container_class=container_class use_carousel=use_carousel %}
+      {% elif sec == 'overig' %}
+        {% include "partials/overig.html" %}
+      {% elif sec == 'about' %}
+        {% include "partials/about.html" with container_class=container_class %}
+      {% endif %}
+    {% endfor %}
+  </div>
+{% endblock %}

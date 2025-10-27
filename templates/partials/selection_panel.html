@@ -1,0 +1,16 @@
+<div class="bg-white rounded-lg shadow p-6 sticky top-6">
+  <h3 class="text-2xl font-serif mb-4">{{ homepage.selection_title|default:'Beschikbare kittens' }}</h3>
+  <ul class="divide-y">
+    {% for cat in cats %}
+      <li class="py-3 flex items-center justify-between">
+        <div>
+          <p class="font-medium">{{ cat.naam }}</p>
+          <p class="text-sm text-gray-600">{{ cat.ras }} &middot; {{ cat.geslacht }}</p>
+        </div>
+        <a href="{{ cat.get_absolute_url }}" class="px-3 py-1 bg-amber-500 hover:bg-amber-600 text-white rounded">Reserveer</a>
+      </li>
+    {% empty %}
+      <li class="py-3 text-gray-600">Geen beschikbare kittens.</li>
+    {% endfor %}
+  </ul>
+</div>

@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+{% block title %}Profiel - Magic Meow{% endblock %}
+{% block content %}
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+  <aside class="lg:col-span-1">
+    <div class="bg-white rounded-xl shadow p-6 text-center">
+      <div class="mx-auto h-36 w-36 rounded-full overflow-hidden ring-4 ring-amber-100 shadow mb-4 flex items-center justify-center bg-gray-100">
+        {% if profile.foto %}
+          <img id="avatarPreview" src="{{ profile.foto.url }}" alt="Profielfoto" class="h-full w-full object-cover">
+        {% else %}
+          <img id="avatarPreview" src="/static/images/design/hero.jpg" alt="Profielfoto" class="h-full w-full object-cover opacity-70">
+        {% endif %}
+      </div>
+      <div>
+        <h2 class="text-xl font-semibold">{{ request.user.get_full_name|default:request.user.email }}</h2>
+        <p class="text-sm text-gray-600">{{ request.user.email }}</p>
+      </div>
+    </div>
+  </aside>
+
+  <section class="lg:col-span-2">
+    <div class="bg-white rounded-xl shadow p-6">
+      <h1 class="text-2xl font-bold mb-4">Mijn profiel</h1>
+      <form method="post" enctype="multipart/form-data" class="space-y-5">
+        {% csrf_token %}
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm font-medium mb-1" for="id_voornaam">{{ form.voornaam.label }}</label>
+            {{ form.voornaam }}
+            {% for error in form.voornaam.errors %}<p class="text-sm text-red-600">{{ error }}</p>{% endfor %}
+          </div>
+          <div>
+            <label class="block text-sm font-medium mb-1" for="id_achternaam">{{ form.achternaam.label }}</label>
+            {{ form.achternaam }}
+            {% for error in form.achternaam.errors %}<p class="text-sm text-red-600">{{ error }}</p>{% endfor %}
+          </div>
+          <div>
+            <label class="block text-sm font-medium mb-1" for="id_telefoon">{{ form.telefoon.label }}</label>
+            {{ form.telefoon }}
+            {% for error in form.telefoon.errors %}<p class="text-sm text-red-600">{{ error }}</p>{% endfor %}
+          </div>
+          <div>
+            <label class="block text-sm font-medium mb-1" for="id_postcode">{{ form.postcode.label }}</label>
+            {{ form.postcode }}
+            {% for error in form.postcode.errors %}<p class="text-sm text-red-600">{{ error }}</p>{% endfor %}
+          </div>
+          <div>
+            <label class="block text-sm font-medium mb-1" for="id_straat">{{ form.straat.label }}</label>
+            {{ form.straat }}
+            {% for error in form.straat.errors %}<p class="text-sm text-red-600">{{ error }}</p>{% endfor %}
+          </div>
+          <div>
+            <label class="block text-sm font-medium mb-1" for="id_huisnummer">{{ form.huisnummer.label }}</label>
+            {{ form.huisnummer }}
+            {% for error in form.huisnummer.errors %}<p class="text-sm text-red-600">{{ error }}</p>{% endfor %}
+          </div>
+          <div class="md:col-span-2">
+            <label class="block text-sm font-medium mb-1" for="id_woonplaats">{{ form.woonplaats.label }}</label>
+            {{ form.woonplaats }}
+            {% for error in form.woonplaats.errors %}<p class="text-sm text-red-600">{{ error }}</p>{% endfor %}
+          </div>
+          <div class="md:col-span-2">
+            <label class="block text-sm font-medium mb-1" for="id_motivatie">{{ form.motivatie.label }}</label>
+            {{ form.motivatie }}
+            {% for error in form.motivatie.errors %}<p class="text-sm text-red-600">{{ error }}</p>{% endfor %}
+          </div>
+          <div class="md:col-span-2">
+            <label class="block text-sm font-medium mb-1" for="id_foto">{{ form.foto.label }}</label>
+            {{ form.foto }}
+            {% for error in form.foto.errors %}<p class="text-sm text-red-600">{{ error }}</p>{% endfor %}
+            <p class="text-xs text-gray-500 mt-1">Ondersteund: JPG/PNG, max 2MB</p>
+          </div>
+        </div>
+        <div class="pt-2">
+          <button class="px-5 py-2 bg-amber-600 text-white rounded hover:bg-amber-700" type="submit">Opslaan</button>
+        </div>
+      </form>
+    </div>
+  </section>
+</div>
+
+<div class="mt-10">
+  <h2 class="text-xl font-semibold mb-3">Mijn inschrijvingen</h2>
+  {% include 'cattery/subscriptions_table.html' %}
+</div>
+
+<script>
+  (function(){
+    var file = document.getElementById('id_foto');
+    var preview = document.getElementById('avatarPreview');
+    if (!file || !preview) return;
+    file.addEventListener('change', function(){
+      if (file.files && file.files[0]){
+        var reader = new FileReader();
+        reader.onload = function(e){ preview.src = e.target.result; };
+        reader.readAsDataURL(file.files[0]);
+      }
+    });
+  })();
+  </script>
+{% endblock %}

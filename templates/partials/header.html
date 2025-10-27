@@ -1,0 +1,37 @@
+<header class="bg-white shadow relative z-50">
+  <div class="px-0" style="width: 100vw; margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw);">
+    <div class="py-4 px-4 md:px-6 lg:px-10 flex items-center justify-end gap-6">
+      <nav class="flex items-center gap-4 ml-auto">
+      {% if user.is_authenticated %}
+        <div class="relative">
+          <details class="group relative">
+            <summary class="list-none cursor-pointer inline-flex items-center gap-2 rounded-md border border-gray-200 px-4 py-2.5 hover:bg-gray-50 text-gray-700">
+              <span class="sr-only">Menu</span>
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6">
+                <path fill-rule="evenodd" d="M3.75 6.75A.75.75 0 014.5 6h15a.75.75 0 010 1.5h-15a.75.75 0 01-.75-.75zm0 5.25a.75.75 0 01.75-.75h15a.75.75 0 010 1.5h-15a.75.75 0 01-.75-.75zm.75 4.5a.75.75 0 000 1.5h15a.75.75 0 000-1.5h-15z" clip-rule="evenodd" />
+              </svg>
+              {% if user.profile and user.profile.foto %}
+              <span class="inline-block h-6 w-6 rounded-full overflow-hidden ring ring-amber-200">
+                <img src="{{ user.profile.foto.url }}" alt="Profielfoto" class="h-full w-full object-cover">
+              </span>
+              {% endif %}
+            </summary>
+            <div class="absolute right-0 mt-2 w-64 rounded-md border border-gray-200 bg-white shadow-md py-1 z-50">
+              <a class="block px-3 py-2 text-gray-700 hover:bg-gray-50" href="/">Home</a>
+              <a class="block px-3 py-2 text-gray-700 hover:bg-gray-50" href="/account/profiel/">Profiel</a>
+              {% if user.is_staff %}
+              <a class="block px-3 py-2 text-gray-700 hover:bg-gray-50" href="/admin/">Beheer</a>
+              {% endif %}
+              <a class="block px-3 py-2 text-gray-700 hover:bg-gray-50" href="{% url 'account_logout' %}">Uitloggen</a>
+            </div>
+          </details>
+        </div>
+      {% else %}
+        <a class="text-gray-700 hover:text-black" href="/">Home</a>
+        <a class="text-gray-700 hover:text-black" href="{% url 'account_login' %}">Inloggen</a>
+        <a class="text-gray-700 hover:text-black" href="{% url 'account_signup' %}">Registreren</a>
+      {% endif %}
+      </nav>
+    </div>
+  </div>
+</header>

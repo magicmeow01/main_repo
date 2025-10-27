@@ -1,0 +1,9 @@
+<div>
+  <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+    {% for cat in cats %}
+      <a href="{{ cat.get_absolute_url }}" class="block group">
+        <img class="w-full h-48 object-cover rounded shadow-sm group-hover:opacity-90" src="{{ cat.foto.url }}" alt="{{ cat.naam }}">
+      </a>
+    {% endfor %}
+  </div>
+</div>

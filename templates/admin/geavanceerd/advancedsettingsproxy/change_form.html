@@ -1,0 +1,11 @@
+{% extends "admin/change_form.html" %}
+{% load i18n admin_urls %}
+
+{% block object-tools-items %}
+  {{ block.super }}
+  {% if original.pk %}
+    <li><a class="historylink" href="{% url 'admin:geavanceerd_advancedsettingsproxy_apply' original.pk %}">Toepassen (runtime)</a></li>
+    <li><a class="historylink" href="{% url 'admin:geavanceerd_advancedsettingsproxy_export_env' original.pk %}">Exporteer naar .env</a></li>
+  {% endif %}
+{% endblock %}
+

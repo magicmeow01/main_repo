@@ -1,0 +1,35 @@
+{% load static %}
+<section>
+  {% if design.hero_video_full_bleed %}
+  <div class="px-0" style="width: 100vw; margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw);">
+  {% else %}
+  <div class="{{ container_class|default:'container mx-auto' }} px-0" style="max-width: var(--site-max-w); width: {{ design.hero_width_percent|default:100 }}%;">
+  {% endif %}
+    <div class="relative">
+      {% if design.hero_ambient_enabled %}
+      <!-- Ambient backlight (blurred clone) -->
+      <div aria-hidden="true" class="absolute inset-0 overflow-hidden pointer-events-none">
+        <video class="absolute left-1/2 top-1/2" style="transform: translate(-50%, -50%); width: {{ design.hero_ambient_width_pct|default:110 }}%; height: {{ design.hero_ambient_height_pct|default:140 }}%; filter: blur({{ design.hero_ambient_blur_px|default:40 }}px); opacity: {{ design.hero_ambient_opacity_pct|default:70 }}%;" src="{% if design.hero_video_upload %}{{ design.hero_video_upload.url }}{% else %}{% static design.hero_video_static_path %}{% endif %}" {% if design.hero_video_autoplay %}autoplay{% endif %} {% if design.hero_video_muted %}muted{% endif %} {% if design.hero_video_loop %}loop{% endif %} {% if design.hero_video_playsinline %}playsinline{% endif %}></video>
+        {% if design.hero_white_fade_enabled %}
+          <div class="absolute inset-x-0 top-0" style="height: {{ design.hero_white_fade_top_px|default:48 }}px; background: linear-gradient(to bottom, rgba(255,255,255,1), rgba(255,255,255,0));"></div>
+          <div class="absolute inset-x-0 bottom-0" style="height: {{ design.hero_white_fade_bottom_px|default:48 }}px; background: linear-gradient(to top, rgba(255,255,255,1), rgba(255,255,255,0));"></div>
+        {% endif %}
+      </div>
+      {% endif %}
+      <!-- Foreground video -->
+      {% if design.hero_video_enabled %}
+      <video class="relative w-full block"
+             src="{% if design.hero_video_upload %}{{ design.hero_video_upload.url }}{% else %}{% static design.hero_video_static_path %}{% endif %}"
+             {% if design.hero_video_poster_upload %}poster="{{ design.hero_video_poster_upload.url }}"{% elif design.hero_video_poster %}poster="{% static design.hero_video_poster %}"{% endif %}
+             {% if design.hero_video_autoplay %}autoplay{% endif %}
+             {% if design.hero_video_muted %}muted{% endif %}
+             {% if design.hero_video_loop %}loop{% endif %}
+             {% if design.hero_video_controls %}controls{% endif %}
+             {% if design.hero_video_playsinline %}playsinline{% endif %}
+             style="height: clamp({{ design.hero_video_min_height_px|default:180 }}px, {{ design.hero_video_height_vw|default:28 }}vw, {{ design.hero_video_max_height_px|default:360 }}px); object-fit: {{ design.hero_video_object_fit|default:'cover' }}; object-position: {{ design.hero_video_object_position|default:'center' }};{% if design.hero_edge_fade_enabled %} -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,0) 0, rgba(0,0,0,1) {{ design.hero_edge_fade_top_px|default:24 }}px, rgba(0,0,0,1) calc(100% - {{ design.hero_edge_fade_bottom_px|default:24 }}px), rgba(0,0,0,0) 100%); mask-image: linear-gradient(to bottom, rgba(0,0,0,0) 0, rgba(0,0,0,1) {{ design.hero_edge_fade_top_px|default:24 }}px, rgba(0,0,0,1) calc(100% - {{ design.hero_edge_fade_bottom_px|default:24 }}px), rgba(0,0,0,0) 100%);{% endif %}">
+        Je browser ondersteunt geen HTML5-video.
+      </video>
+      {% endif %}
+    </div>
+  </div>
+</section>

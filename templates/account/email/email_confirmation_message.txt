@@ -1,0 +1,10 @@
+Hallo,
+
+Klik op de onderstaande link om je e-mailadres te verifiëren bij Magic Meow:
+
+{{ activate_url }}
+
+Als je geen account hebt aangemaakt, kun je dit bericht negeren.
+
+Met vriendelijke groet,
+Magic Meow

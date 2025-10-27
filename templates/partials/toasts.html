@@ -1,0 +1,27 @@
+{% if messages %}
+<div class="fixed bottom-4 left-1/2 -translate-x-1/2 sm:left-auto sm:right-4 sm:translate-x-0 z-50 space-y-3 w-full sm:w-auto px-4 pointer-events-none" aria-live="polite" aria-atomic="true">
+  {% for message in messages %}
+    {% with tags=message.tags %}
+    <div data-toast class="opacity-0 translate-y-2 transition-all duration-300 pointer-events-auto max-w-sm mx-auto sm:mx-0">
+      <div class="shadow-lg rounded-md px-4 py-3 text-sm
+        {% if 'error' in tags %} bg-red-600 text-white
+        {% elif 'success' in tags %} bg-green-600 text-white
+        {% elif 'warning' in tags %} bg-amber-500 text-white
+        {% else %} bg-gray-800 text-white {% endif %}">
+        {{ message }}
+      </div>
+    </div>
+    {% endwith %}
+  {% endfor %}
+</div>
+<script>
+  (function(){
+    var items = document.querySelectorAll('[data-toast]');
+    items.forEach(function(el, i){
+      setTimeout(function(){ el.classList.remove('opacity-0','translate-y-2'); }, 50 + i*100);
+      setTimeout(function(){ el.classList.add('opacity-0','translate-y-2'); }, 4000 + i*200);
+      setTimeout(function(){ if (el && el.parentNode) el.parentNode.removeChild(el); }, 4500 + i*200);
+    });
+  })();
+  </script>
+{% endif %}

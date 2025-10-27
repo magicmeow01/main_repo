@@ -1,0 +1,8 @@
+<!DOCTYPE html>
+<html lang="nl">
+  <body>
+    <p>Gefeliciteerd {{ user.first_name|default:profile.voornaam }},</p>
+    <p>Je bent geselecteerd voor de kat <strong>{{ cat.naam }}</strong>. We nemen telefonisch contact met je op via <strong>{{ profile.telefoon }}</strong>.</p>
+    <p>Met vriendelijke groet,<br>Magic Meow</p>
+  </body>
+</html>

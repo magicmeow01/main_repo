@@ -1,0 +1,20 @@
+{% extends "admin/base_site.html" %}
+{% load i18n %}
+{% block content %}
+  <h1 class="">{{ title }}</h1>
+  {% if not subscribers %}
+    <p>Er zijn nog geen inschrijvingen voor deze kat.</p>
+  {% else %}
+    <form method="post" style="margin-top:1rem;">
+      {% csrf_token %}
+      <label for="user_id">Selecteer gebruiker:</label>
+      <select name="user_id" id="user_id">
+        {% for s in subscribers %}
+          <option value="{{ s.user.id }}">{{ s.user.email }}</option>
+        {% endfor %}
+      </select>
+      <button type="submit" class="default">Wijs toe</button>
+    </form>
+  {% endif %}
+{% endblock %}
+

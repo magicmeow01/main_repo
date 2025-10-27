@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Uitloggen - Magic Meow{% endblock %}
+{% block content %}
+<h1 class="text-2xl font-bold mb-4">Uitloggen</h1>
+<p>Weet je zeker dat je wilt uitloggen?</p>
+<form method="post" action="{% url 'account_logout' %}" class="mt-4">
+  {% csrf_token %}
+  <button class="px-5 py-2 bg-blue-600 text-white rounded hover:bg-blue-700" type="submit">Uitloggen</button>
+</form>
+{% endblock %}

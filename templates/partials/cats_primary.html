@@ -1,0 +1,81 @@
+<section class="bg-amber-50 mt-10 py-10">
+  <div class="{{ container_class }} px-4 md:pl-6 lg:pl-10" style="max-width: var(--site-max-w); width: {{ design.cats_width_percent|default:100 }}%;">
+    <h2 class="text-3xl font-serif text-center mb-8">Onze katten</h2>
+    {% if use_carousel %}
+      <div class="relative">
+        <style>
+          #catsCarousel { -ms-overflow-style: none; scrollbar-width: none; --gap: 1rem; --per: 1; gap: var(--gap); }
+          #catsCarousel::-webkit-scrollbar { display: none; }
+          @media (min-width: 640px){ #catsCarousel{ --per: 2; } }
+          @media (min-width: 768px){ #catsCarousel{ --per: 3; } }
+          @media (min-width: 1024px){ #catsCarousel{ --per: 4; } }
+        </style>
+        <div id="catsCarousel" class="snap-x snap-mandatory flex overflow-x-auto pb-2 scroll-smooth">
+          {% for cat in cats %}
+          <article class="snap-start bg-white rounded-lg shadow overflow-hidden relative" style="flex: 0 0 calc((100% - (var(--per) - 1) * var(--gap)) / var(--per));">
+            {% if cat.status == 'Assigned' %}
+              <span class="absolute top-2 left-2 z-10 bg-amber-600 text-white text-xs font-semibold px-2 py-1 rounded">Gereserveerd</span>
+            {% endif %}
+            <a href="{{ cat.get_absolute_url }}" class="block">
+              <img class="w-full h-48 object-cover" src="{{ cat.foto.url }}" alt="{{ cat.naam }}">
+            </a>
+            <div class="p-4 text-center">
+              <a href="{{ cat.get_absolute_url }}" class="text-lg font-medium hover:underline">{{ cat.naam }}</a>
+              <p class="text-sm text-gray-600">{{ cat.ras }}</p>
+            </div>
+          </article>
+          {% empty %}
+          <p>Momenteel geen katten beschikbaar.</p>
+          {% endfor %}
+        </div>
+
+        <!-- Controls -->
+        <button type="button" aria-label="Vorige" id="btnPrevCats" class="hidden md:inline-flex absolute -left-3 top-1/2 -translate-y-1/2 bg-white/90 hover:bg-white border border-amber-300 rounded-full shadow-lg p-3 text-3xl">◀</button>
+        <button type="button" aria-label="Volgende" id="btnNextCats" class="hidden md:inline-flex absolute -right-3 top-1/2 -translate-y-1/2 bg-white/90 hover:bg-white border border-amber-300 rounded-full shadow-lg p-3 text-3xl">▶</button>
+      </div>
+      <script>
+        (function(){
+          var wrap = document.getElementById('catsCarousel');
+          if(!wrap) return;
+          var prev = document.getElementById('btnPrevCats');
+          var next = document.getElementById('btnNextCats');
+          function per(){
+            var v = getComputedStyle(wrap).getPropertyValue('--per');
+            return Math.max(1, parseInt(v, 10) || 1);
+          }
+          function cardWidth(){
+            var first = wrap.querySelector('article');
+            if(!first) return wrap.clientWidth;
+            var w = first.getBoundingClientRect().width;
+            var gap = parseFloat(getComputedStyle(wrap).getPropertyValue('--gap')) || 16;
+            return w + gap; // include gap so paging snaps exactly
+          }
+          function scrollByPage(dir){
+            var amount = cardWidth() * per() * (dir>0?1:-1);
+            wrap.scrollBy({left: amount, behavior: 'smooth'});
+          }
+          if(prev) prev.addEventListener('click', function(){ scrollByPage(-1); });
+          if(next) next.addEventListener('click', function(){ scrollByPage(1); });
+        })();
+      </script>
+    {% else %}
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {% for cat in cats %}
+        <article class="bg-white rounded-lg shadow overflow-hidden relative">
+          {% if cat.status == 'Assigned' %}
+            <span class="absolute top-2 left-2 z-10 bg-amber-600 text-white text-xs font-semibold px-2 py-1 rounded">Gereserveerd</span>
+          {% endif %}
+          <a href="{{ cat.get_absolute_url }}" class="block">
+            <img class="w-full h-56 object-cover" src="{{ cat.foto.url }}" alt="{{ cat.naam }}">
+          </a>
+          <div class="p-4 text-center">
+            <a href="{{ cat.get_absolute_url }}" class="text-lg font-medium hover:underline">{{ cat.naam }}</a>
+          </div>
+        </article>
+        {% empty %}
+        <p>Momenteel geen katten beschikbaar.</p>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+</section>

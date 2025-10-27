@@ -1,0 +1,42 @@
+{% extends "admin/base_site.html" %}
+{% block content %}
+  <h1>Inschrijvingen voor {{ cat.naam }}</h1>
+  {% if cat.assignments.all %}
+    <h2>Toewijzingen</h2>
+    <table class="adminlist">
+      <thead>
+        <tr><th>Gebruiker</th><th>Toegewezen door</th><th>Datum</th></tr>
+      </thead>
+      <tbody>
+      {% for a in cat.assignments.all %}
+        <tr>
+          <td>{{ a.user.email }}</td>
+          <td>{{ a.assigned_by }}</td>
+          <td>{{ a.assigned_at }}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  {% endif %}
+  {% if subscriptions %}
+    {% if subscriptions|length > 1 %}
+      <p><strong>Er zijn {{ subscriptions|length }} inschrijvingen.</strong> Eerste: {{ subscriptions.last.user.email }} op {{ subscriptions.last.created_at }}.</p>
+    {% endif %}
+    <table class="adminlist">
+      <thead>
+        <tr><th>Gebruiker</th><th>E-mail</th><th>Datum</th></tr>
+      </thead>
+      <tbody>
+      {% for s in subscriptions %}
+        <tr>
+          <td>{{ s.user.get_full_name|default:s.user.username }}</td>
+          <td>{{ s.user.email }}</td>
+          <td>{{ s.created_at }}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p>Geen inschrijvingen.</p>
+  {% endif %}
+{% endblock %}

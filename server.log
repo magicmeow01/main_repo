@@ -1,0 +1,1428 @@
+Performing system checks...
+
+System check identified no issues (0 silenced).
+October 03, 2025 - 20:26:17
+Django version 5.2.7, using settings 'config.settings'
+Starting development server at http://0.0.0.0:8001/
+Quit the server with CONTROL-C.
+
+WARNING: This is a development server. Do not use it in a production setting. Use a production WSGI or ASGI server instead.
+For more information on production servers see: https://docs.djangoproject.com/en/5.2/howto/deployment/
+Performing system checks...
+
+System check identified no issues (0 silenced).
+October 03, 2025 - 20:56:53
+Django version 5.2.7, using settings 'config.settings'
+Starting development server at http://0.0.0.0:8001/
+Quit the server with CONTROL-C.
+
+WARNING: This is a development server. Do not use it in a production setting. Use a production WSGI or ASGI server instead.
+For more information on production servers see: https://docs.djangoproject.com/en/5.2/howto/deployment/
+Watching for file changes with StatReloader
+Exception in thread django-main-thread:
+Traceback (most recent call last):
+  File "/usr/lib/python3.13/threading.py", line 1041, in _bootstrap_inner
+    self.run()
+    ~~~~~~~~^^
+  File "/usr/lib/python3.13/threading.py", line 992, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vincent/Downloads/Nathalie/.venv/lib/python3.13/site-packages/django/utils/autoreload.py", line 64, in wrapper
+    fn(*args, **kwargs)
+    ~~^^^^^^^^^^^^^^^^^
+  File "/home/vincent/Downloads/Nathalie/.venv/lib/python3.13/site-packages/django/core/management/commands/runserver.py", line 134, in inner_run
+    self.check(**check_kwargs)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/home/vincent/Downloads/Nathalie/.venv/lib/python3.13/site-packages/django/core/management/base.py", line 569, in check
+    raise SystemCheckError(msg)
+django.core.management.base.SystemCheckError: SystemCheckError: System check identified some issues:
+
+ERRORS:
+?: (staticfiles.E002) The STATICFILES_DIRS setting should not contain the STATIC_ROOT setting.
+
+System check identified 1 issue (0 silenced).
+/home/vincent/Downloads/Nathalie/config/settings.py changed, reloading.
+Performing system checks...
+
+Watching for file changes with StatReloader
+Exception in thread django-main-thread:
+Traceback (most recent call last):
+  File "/home/vincent/Downloads/Nathalie/.venv/lib/python3.13/site-packages/django/db/backends/base/base.py", line 279, in ensure_connection
+    self.connect()
+    ~~~~~~~~~~~~^^
+  File "/home/vincent/Downloads/Nathalie/.venv/lib/python3.13/site-packages/django/utils/asyncio.py", line 26, in inner
+    return func(*args, **kwargs)
+  File "/home/vincent/Downloads/Nathalie/.venv/lib/python3.13/site-packages/django/db/backends/base/base.py", line 256, in connect
+    self.connection = self.get_new_connection(conn_params)
+                      ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/home/vincent/Downloads/Nathalie/.venv/lib/python3.13/site-packages/django/utils/asyncio.py", line 26, in inner
+    return func(*args, **kwargs)
+  File "/home/vincent/Downloads/Nathalie/.venv/lib/python3.13/site-packages/django/db/backends/postgresql/base.py", line 332, in get_new_connection
+    connection = self.Database.connect(**conn_params)
+  File "/home/vincent/Downloads/Nathalie/.venv/lib/python3.13/site-packages/psycopg/connection.py", line 127, in connect
+    raise type(last_ex)("\n".join(lines)).with_traceback(None)
+psycopg.OperationalError: connection failed: connection to server at "127.0.0.1", port 5432 failed: Connection refused
+	Is the server running on that host and accepting TCP/IP connections?
+Multiple connection attempts failed. All failures were:
+- host: 'localhost', port: '5432', hostaddr: '::1': connection failed: connection to server at "::1", port 5432 failed: Connection refused
+	Is the server running on that host and accepting TCP/IP connections?
+- host: 'localhost', port: '5432', hostaddr: '127.0.0.1': connection failed: connection to server at "127.0.0.1", port 5432 failed: Connection refused
+	Is the server running on that host and accepting TCP/IP connections?
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/usr/lib/python3.13/threading.py", line 1041, in _bootstrap_inner
+    self.run()
+    ~~~~~~~~^^
+  File "/usr/lib/python3.13/threading.py", line 992, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vincent/Downloads/Nathalie/.venv/lib/python3.13/site-packages/django/utils/autoreload.py", line 64, in wrapper
+    fn(*args, **kwargs)
+    ~~^^^^^^^^^^^^^^^^^
+  File "/home/vincent/Downloads/Nathalie/.venv/lib/python3.13/site-packages/django/core/management/commands/runserver.py", line 137, in inner_run
+    self.check_migrations()
+    ~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/vincent/Downloads/Nathalie/.venv/lib/python3.13/site-packages/django/core/management/base.py", line 587, in check_migrations
+    executor = MigrationExecutor(connections[DEFAULT_DB_ALIAS])
+  File "/home/vincent/Downloads/Nathalie/.venv/lib/python3.13/site-packages/django/db/migrations/executor.py", line 18, in __init__
+    self.loader = MigrationLoader(self.connection)
+                  ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/vincent/Downloads/Nathalie/.venv/lib/python3.13/site-packages/django/db/migrations/loader.py", line 58, in __init__
+    self.build_graph()
+    ~~~~~~~~~~~~~~~~^^
+  File "/home/vincent/Downloads/Nathalie/.venv/lib/python3.13/site-packages/django/db/migrations/loader.py", line 235, in build_graph
+    self.applied_migrations = recorder.applied_migrations()
+                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/vincent/Downloads/Nathalie/.venv/lib/python3.13/site-packages/django/db/migrations/recorder.py", line 89, in applied_migrations
+    if self.has_table():
+       ~~~~~~~~~~~~~~^^
+  File "/home/vincent/Downloads/Nathalie/.venv/lib/python3.13/site-packages/django/db/migrations/recorder.py", line 63, in has_table
+    with self.connection.cursor() as cursor:
+         ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/vincent/Downloads/Nathalie/.venv/lib/python3.13/site-packages/django/utils/asyncio.py", line 26, in inner
+    return func(*args, **kwargs)
+  File "/home/vincent/Downloads/Nathalie/.venv/lib/python3.13/site-packages/django/db/backends/base/base.py", line 320, in cursor
+    return self._cursor()
+           ~~~~~~~~~~~~^^
+  File "/home/vincent/Downloads/Nathalie/.venv/lib/python3.13/site-packages/django/db/backends/base/base.py", line 296, in _cursor
+    self.ensure_connection()
+    ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/vincent/Downloads/Nathalie/.venv/lib/python3.13/site-packages/django/utils/asyncio.py", line 26, in inner
+    return func(*args, **kwargs)
+  File "/home/vincent/Downloads/Nathalie/.venv/lib/python3.13/site-packages/django/db/backends/base/base.py", line 278, in ensure_connection
+    with self.wrap_database_errors:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vincent/Downloads/Nathalie/.venv/lib/python3.13/site-packages/django/db/utils.py", line 91, in __exit__
+    raise dj_exc_value.with_traceback(traceback) from exc_value
+  File "/home/vincent/Downloads/Nathalie/.venv/lib/python3.13/site-packages/django/db/backends/base/base.py", line 279, in ensure_connection
+    self.connect()
+    ~~~~~~~~~~~~^^
+  File "/home/vincent/Downloads/Nathalie/.venv/lib/python3.13/site-packages/django/utils/asyncio.py", line 26, in inner
+    return func(*args, **kwargs)
+  File "/home/vincent/Downloads/Nathalie/.venv/lib/python3.13/site-packages/django/db/backends/base/base.py", line 256, in connect
+    self.connection = self.get_new_connection(conn_params)
+                      ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/home/vincent/Downloads/Nathalie/.venv/lib/python3.13/site-packages/django/utils/asyncio.py", line 26, in inner
+    return func(*args, **kwargs)
+  File "/home/vincent/Downloads/Nathalie/.venv/lib/python3.13/site-packages/django/db/backends/postgresql/base.py", line 332, in get_new_connection
+    connection = self.Database.connect(**conn_params)
+  File "/home/vincent/Downloads/Nathalie/.venv/lib/python3.13/site-packages/psycopg/connection.py", line 127, in connect
+    raise type(last_ex)("\n".join(lines)).with_traceback(None)
+django.db.utils.OperationalError: connection failed: connection to server at "127.0.0.1", port 5432 failed: Connection refused
+	Is the server running on that host and accepting TCP/IP connections?
+Multiple connection attempts failed. All failures were:
+- host: 'localhost', port: '5432', hostaddr: '::1': connection failed: connection to server at "::1", port 5432 failed: Connection refused
+	Is the server running on that host and accepting TCP/IP connections?
+- host: 'localhost', port: '5432', hostaddr: '127.0.0.1': connection failed: connection to server at "127.0.0.1", port 5432 failed: Connection refused
+	Is the server running on that host and accepting TCP/IP connections?
+/home/vincent/Downloads/Nathalie/config/settings.py changed, reloading.
+Performing system checks...
+
+System check identified no issues (0 silenced).
+Watching for file changes with StatReloader
+/home/vincent/Downloads/Nathalie/cattery/admin.py changed, reloading.
+Performing system checks...
+
+System check identified no issues (0 silenced).
+October 03, 2025 - 22:51:31
+Django version 5.2.7, using settings 'config.settings'
+Starting development server at http://0.0.0.0:8001/
+Quit the server with CONTROL-C.
+
+WARNING: This is a development server. Do not use it in a production setting. Use a production WSGI or ASGI server instead.
+For more information on production servers see: https://docs.djangoproject.com/en/5.2/howto/deployment/
+Watching for file changes with StatReloader
+/home/vincent/Downloads/Nathalie/cattery/models.py changed, reloading.
+Performing system checks...
+
+System check identified no issues (0 silenced).
+October 03, 2025 - 23:17:29
+Django version 5.2.7, using settings 'config.settings'
+Starting development server at http://0.0.0.0:8001/
+Quit the server with CONTROL-C.
+
+WARNING: This is a development server. Do not use it in a production setting. Use a production WSGI or ASGI server instead.
+For more information on production servers see: https://docs.djangoproject.com/en/5.2/howto/deployment/
+Watching for file changes with StatReloader
+/home/vincent/Downloads/Nathalie/cattery/admin.py changed, reloading.
+Performing system checks...
+
+System check identified no issues (0 silenced).
+October 03, 2025 - 23:31:15
+Django version 5.2.7, using settings 'config.settings'
+Starting development server at http://0.0.0.0:8001/
+Quit the server with CONTROL-C.
+
+WARNING: This is a development server. Do not use it in a production setting. Use a production WSGI or ASGI server instead.
+For more information on production servers see: https://docs.djangoproject.com/en/5.2/howto/deployment/
+Watching for file changes with StatReloader
+/home/vincent/Downloads/Nathalie/cattery/views.py changed, reloading.
+Performing system checks...
+
+System check identified no issues (0 silenced).
+October 03, 2025 - 23:31:22
+Django version 5.2.7, using settings 'config.settings'
+Starting development server at http://0.0.0.0:8001/
+Quit the server with CONTROL-C.
+
+WARNING: This is a development server. Do not use it in a production setting. Use a production WSGI or ASGI server instead.
+For more information on production servers see: https://docs.djangoproject.com/en/5.2/howto/deployment/
+Watching for file changes with StatReloader
+/home/vincent/Downloads/Nathalie/cattery/models.py changed, reloading.
+Performing system checks...
+
+System check identified no issues (0 silenced).
+October 03, 2025 - 23:31:33
+Django version 5.2.7, using settings 'config.settings'
+Starting development server at http://0.0.0.0:8001/
+Quit the server with CONTROL-C.
+
+WARNING: This is a development server. Do not use it in a production setting. Use a production WSGI or ASGI server instead.
+For more information on production servers see: https://docs.djangoproject.com/en/5.2/howto/deployment/
+Watching for file changes with StatReloader
+/home/vincent/Downloads/Nathalie/cattery/admin.py changed, reloading.
+Performing system checks...
+
+System check identified no issues (0 silenced).
+October 03, 2025 - 23:45:01
+Django version 5.2.7, using settings 'config.settings'
+Starting development server at http://0.0.0.0:8001/
+Quit the server with CONTROL-C.
+
+WARNING: This is a development server. Do not use it in a production setting. Use a production WSGI or ASGI server instead.
+For more information on production servers see: https://docs.djangoproject.com/en/5.2/howto/deployment/
+Watching for file changes with StatReloader
+/home/vincent/Downloads/Nathalie/cattery/views.py changed, reloading.
+Performing system checks...
+
+System check identified no issues (0 silenced).
+October 03, 2025 - 23:45:09
+Django version 5.2.7, using settings 'config.settings'
+Starting development server at http://0.0.0.0:8001/
+Quit the server with CONTROL-C.
+
+WARNING: This is a development server. Do not use it in a production setting. Use a production WSGI or ASGI server instead.
+For more information on production servers see: https://docs.djangoproject.com/en/5.2/howto/deployment/
+Watching for file changes with StatReloader
+/home/vincent/Downloads/Nathalie/cattery/admin.py changed, reloading.
+Performing system checks...
+
+System check identified no issues (0 silenced).
+October 03, 2025 - 23:45:22
+Django version 5.2.7, using settings 'config.settings'
+Starting development server at http://0.0.0.0:8001/
+Quit the server with CONTROL-C.
+
+WARNING: This is a development server. Do not use it in a production setting. Use a production WSGI or ASGI server instead.
+For more information on production servers see: https://docs.djangoproject.com/en/5.2/howto/deployment/
+Watching for file changes with StatReloader
+/home/vincent/Downloads/Nathalie/cattery/views.py changed, reloading.
+Performing system checks...
+
+System check identified no issues (0 silenced).
+October 03, 2025 - 23:51:09
+Django version 5.2.7, using settings 'config.settings'
+Starting development server at http://0.0.0.0:8001/
+Quit the server with CONTROL-C.
+
+WARNING: This is a development server. Do not use it in a production setting. Use a production WSGI or ASGI server instead.
+For more information on production servers see: https://docs.djangoproject.com/en/5.2/howto/deployment/
+Watching for file changes with StatReloader
+/home/vincent/Downloads/Nathalie/cattery/admin.py changed, reloading.
+Performing system checks...
+
+System check identified no issues (0 silenced).
+October 03, 2025 - 23:55:54
+Django version 5.2.7, using settings 'config.settings'
+Starting development server at http://0.0.0.0:8001/
+Quit the server with CONTROL-C.
+
+WARNING: This is a development server. Do not use it in a production setting. Use a production WSGI or ASGI server instead.
+For more information on production servers see: https://docs.djangoproject.com/en/5.2/howto/deployment/
+Watching for file changes with StatReloader
+/home/vincent/Downloads/Nathalie/cattery/models.py changed, reloading.
+Performing system checks...
+
+System check identified no issues (0 silenced).
+October 03, 2025 - 23:56:34
+Django version 5.2.7, using settings 'config.settings'
+Starting development server at http://0.0.0.0:8001/
+Quit the server with CONTROL-C.
+
+WARNING: This is a development server. Do not use it in a production setting. Use a production WSGI or ASGI server instead.
+For more information on production servers see: https://docs.djangoproject.com/en/5.2/howto/deployment/
+Watching for file changes with StatReloader
+/home/vincent/Downloads/Nathalie/cattery/models.py changed, reloading.
+Performing system checks...
+
+System check identified no issues (0 silenced).
+October 04, 2025 - 00:01:45
+Django version 5.2.7, using settings 'config.settings'
+Starting development server at http://0.0.0.0:8001/
+Quit the server with CONTROL-C.
+
+WARNING: This is a development server. Do not use it in a production setting. Use a production WSGI or ASGI server instead.
+For more information on production servers see: https://docs.djangoproject.com/en/5.2/howto/deployment/
+Watching for file changes with StatReloader
+/home/vincent/Downloads/Nathalie/cattery/models.py changed, reloading.
+Performing system checks...
+
+System check identified no issues (0 silenced).
+October 04, 2025 - 00:01:59
+Django version 5.2.7, using settings 'config.settings'
+Starting development server at http://0.0.0.0:8001/
+Quit the server with CONTROL-C.
+
+WARNING: This is a development server. Do not use it in a production setting. Use a production WSGI or ASGI server instead.
+For more information on production servers see: https://docs.djangoproject.com/en/5.2/howto/deployment/
+Watching for file changes with StatReloader
+/home/vincent/Downloads/Nathalie/cattery/admin.py changed, reloading.
+Performing system checks...
+
+System check identified no issues (0 silenced).
+October 04, 2025 - 00:13:20
+Django version 5.2.7, using settings 'config.settings'
+Starting development server at http://0.0.0.0:8001/
+Quit the server with CONTROL-C.
+
+WARNING: This is a development server. Do not use it in a production setting. Use a production WSGI or ASGI server instead.
+For more information on production servers see: https://docs.djangoproject.com/en/5.2/howto/deployment/
+Watching for file changes with StatReloader
+Exception in thread django-main-thread:
+Traceback (most recent call last):
+  File "/usr/lib/python3.13/threading.py", line 1041, in _bootstrap_inner
+    self.run()
+    ~~~~~~~~^^
+  File "/usr/lib/python3.13/threading.py", line 992, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vincent/Downloads/Nathalie/.venv/lib/python3.13/site-packages/django/utils/autoreload.py", line 64, in wrapper
+    fn(*args, **kwargs)
+    ~~^^^^^^^^^^^^^^^^^
+  File "/home/vincent/Downloads/Nathalie/.venv/lib/python3.13/site-packages/django/core/management/commands/runserver.py", line 124, in inner_run
+    autoreload.raise_last_exception()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/vincent/Downloads/Nathalie/.venv/lib/python3.13/site-packages/django/utils/autoreload.py", line 86, in raise_last_exception
+    raise _exception[1]
+  File "/home/vincent/Downloads/Nathalie/.venv/lib/python3.13/site-packages/django/core/management/__init__.py", line 394, in execute
+    autoreload.check_errors(django.setup)()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/vincent/Downloads/Nathalie/.venv/lib/python3.13/site-packages/django/utils/autoreload.py", line 64, in wrapper
+    fn(*args, **kwargs)
+    ~~^^^^^^^^^^^^^^^^^
+  File "/home/vincent/Downloads/Nathalie/.venv/lib/python3.13/site-packages/django/__init__.py", line 24, in setup
+    apps.populate(settings.INSTALLED_APPS)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vincent/Downloads/Nathalie/.venv/lib/python3.13/site-packages/django/apps/registry.py", line 124, in populate
+    app_config.ready()
+    ~~~~~~~~~~~~~~~~^^
+  File "/home/vincent/Downloads/Nathalie/.venv/lib/python3.13/site-packages/django/contrib/admin/apps.py", line 27, in ready
+    self.module.autodiscover()
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/vincent/Downloads/Nathalie/.venv/lib/python3.13/site-packages/django/contrib/admin/__init__.py", line 52, in autodiscover
+    autodiscover_modules("admin", register_to=site)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vincent/Downloads/Nathalie/.venv/lib/python3.13/site-packages/django/utils/module_loading.py", line 58, in autodiscover_modules
+    import_module("%s.%s" % (app_config.name, module_to_search))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/importlib/__init__.py", line 88, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 1022, in exec_module
+  File "<frozen importlib._bootstrap_external>", line 1160, in get_code
+  File "<frozen importlib._bootstrap_external>", line 1090, in source_to_code
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "/home/vincent/Downloads/Nathalie/cattery/admin.py", line 223
+    def get_form(self, request, obj=None, **kwargs):
+IndentationError: unexpected indent
+/home/vincent/Downloads/Nathalie/cattery/admin.py changed, reloading.
+Watching for file changes with StatReloader
+/home/vincent/Downloads/Nathalie/cattery/models.py changed, reloading.
+Performing system checks...
+
+System check identified no issues (0 silenced).
+October 04, 2025 - 00:15:31
+Django version 5.2.7, using settings 'config.settings'
+Starting development server at http://0.0.0.0:8001/
+Quit the server with CONTROL-C.
+
+WARNING: This is a development server. Do not use it in a production setting. Use a production WSGI or ASGI server instead.
+For more information on production servers see: https://docs.djangoproject.com/en/5.2/howto/deployment/
+Watching for file changes with StatReloader
+/home/vincent/Downloads/Nathalie/cattery/admin.py changed, reloading.
+Performing system checks...
+
+System check identified no issues (0 silenced).
+October 04, 2025 - 00:28:20
+Django version 5.2.7, using settings 'config.settings'
+Starting development server at http://0.0.0.0:8001/
+Quit the server with CONTROL-C.
+
+WARNING: This is a development server. Do not use it in a production setting. Use a production WSGI or ASGI server instead.
+For more information on production servers see: https://docs.djangoproject.com/en/5.2/howto/deployment/
+Watching for file changes with StatReloader
+/home/vincent/Downloads/Nathalie/config/settings.py changed, reloading.
+Performing system checks...
+
+System check identified no issues (0 silenced).
+October 04, 2025 - 00:28:34
+Django version 5.2.7, using settings 'config.settings'
+Starting development server at http://0.0.0.0:8001/
+Quit the server with CONTROL-C.
+
+WARNING: This is a development server. Do not use it in a production setting. Use a production WSGI or ASGI server instead.
+For more information on production servers see: https://docs.djangoproject.com/en/5.2/howto/deployment/
+Watching for file changes with StatReloader
+Exception in thread django-main-thread:
+Traceback (most recent call last):
+  File "/home/vincent/Downloads/Nathalie/.venv/lib/python3.13/site-packages/django/core/servers/basehttp.py", line 48, in get_internal_wsgi_application
+    return import_string(app_path)
+  File "/home/vincent/Downloads/Nathalie/.venv/lib/python3.13/site-packages/django/utils/module_loading.py", line 30, in import_string
+    return cached_import(module_path, class_name)
+  File "/home/vincent/Downloads/Nathalie/.venv/lib/python3.13/site-packages/django/utils/module_loading.py", line 15, in cached_import
+    module = import_module(module_path)
+  File "/usr/lib/python3.13/importlib/__init__.py", line 88, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 1026, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "/home/vincent/Downloads/Nathalie/config/wsgi.py", line 6, in <module>
+    application = get_wsgi_application()
+  File "/home/vincent/Downloads/Nathalie/.venv/lib/python3.13/site-packages/django/core/wsgi.py", line 13, in get_wsgi_application
+    return WSGIHandler()
+  File "/home/vincent/Downloads/Nathalie/.venv/lib/python3.13/site-packages/django/core/handlers/wsgi.py", line 118, in __init__
+    self.load_middleware()
+    ~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/vincent/Downloads/Nathalie/.venv/lib/python3.13/site-packages/django/core/handlers/base.py", line 40, in load_middleware
+    middleware = import_string(middleware_path)
+  File "/home/vincent/Downloads/Nathalie/.venv/lib/python3.13/site-packages/django/utils/module_loading.py", line 30, in import_string
+    return cached_import(module_path, class_name)
+  File "/home/vincent/Downloads/Nathalie/.venv/lib/python3.13/site-packages/django/utils/module_loading.py", line 15, in cached_import
+    module = import_module(module_path)
+  File "/usr/lib/python3.13/importlib/__init__.py", line 88, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1324, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'cattery.middleware'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/usr/lib/python3.13/threading.py", line 1041, in _bootstrap_inner
+    self.run()
+    ~~~~~~~~^^
+  File "/usr/lib/python3.13/threading.py", line 992, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vincent/Downloads/Nathalie/.venv/lib/python3.13/site-packages/django/utils/autoreload.py", line 64, in wrapper
+    fn(*args, **kwargs)
+    ~~^^^^^^^^^^^^^^^^^
+  File "/home/vincent/Downloads/Nathalie/.venv/lib/python3.13/site-packages/django/core/management/commands/runserver.py", line 143, in inner_run
+    handler = self.get_handler(*args, **options)
+  File "/home/vincent/Downloads/Nathalie/.venv/lib/python3.13/site-packages/django/contrib/staticfiles/management/commands/runserver.py", line 31, in get_handler
+    handler = super().get_handler(*args, **options)
+  File "/home/vincent/Downloads/Nathalie/.venv/lib/python3.13/site-packages/django/core/management/commands/runserver.py", line 73, in get_handler
+    return get_internal_wsgi_application()
+  File "/home/vincent/Downloads/Nathalie/.venv/lib/python3.13/site-packages/django/core/servers/basehttp.py", line 50, in get_internal_wsgi_application
+    raise ImproperlyConfigured(
+    ...<2 lines>...
+    ) from err
+django.core.exceptions.ImproperlyConfigured: WSGI application 'config.wsgi.application' could not be loaded; Error importing module.
+/home/vincent/Downloads/Nathalie/cattery/models.py changed, reloading.
+Performing system checks...
+
+System check identified no issues (0 silenced).
+Watching for file changes with StatReloader
+Exception in thread django-main-thread:
+Traceback (most recent call last):
+  File "/home/vincent/Downloads/Nathalie/.venv/lib/python3.13/site-packages/django/core/servers/basehttp.py", line 48, in get_internal_wsgi_application
+    return import_string(app_path)
+  File "/home/vincent/Downloads/Nathalie/.venv/lib/python3.13/site-packages/django/utils/module_loading.py", line 30, in import_string
+    return cached_import(module_path, class_name)
+  File "/home/vincent/Downloads/Nathalie/.venv/lib/python3.13/site-packages/django/utils/module_loading.py", line 15, in cached_import
+    module = import_module(module_path)
+  File "/usr/lib/python3.13/importlib/__init__.py", line 88, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 1026, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "/home/vincent/Downloads/Nathalie/config/wsgi.py", line 6, in <module>
+    application = get_wsgi_application()
+  File "/home/vincent/Downloads/Nathalie/.venv/lib/python3.13/site-packages/django/core/wsgi.py", line 13, in get_wsgi_application
+    return WSGIHandler()
+  File "/home/vincent/Downloads/Nathalie/.venv/lib/python3.13/site-packages/django/core/handlers/wsgi.py", line 118, in __init__
+    self.load_middleware()
+    ~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/vincent/Downloads/Nathalie/.venv/lib/python3.13/site-packages/django/core/handlers/base.py", line 40, in load_middleware
+    middleware = import_string(middleware_path)
+  File "/home/vincent/Downloads/Nathalie/.venv/lib/python3.13/site-packages/django/utils/module_loading.py", line 30, in import_string
+    return cached_import(module_path, class_name)
+  File "/home/vincent/Downloads/Nathalie/.venv/lib/python3.13/site-packages/django/utils/module_loading.py", line 15, in cached_import
+    module = import_module(module_path)
+  File "/usr/lib/python3.13/importlib/__init__.py", line 88, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1324, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'cattery.middleware'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/usr/lib/python3.13/threading.py", line 1041, in _bootstrap_inner
+    self.run()
+    ~~~~~~~~^^
+  File "/usr/lib/python3.13/threading.py", line 992, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vincent/Downloads/Nathalie/.venv/lib/python3.13/site-packages/django/utils/autoreload.py", line 64, in wrapper
+    fn(*args, **kwargs)
+    ~~^^^^^^^^^^^^^^^^^
+  File "/home/vincent/Downloads/Nathalie/.venv/lib/python3.13/site-packages/django/core/management/commands/runserver.py", line 143, in inner_run
+    handler = self.get_handler(*args, **options)
+  File "/home/vincent/Downloads/Nathalie/.venv/lib/python3.13/site-packages/django/contrib/staticfiles/management/commands/runserver.py", line 31, in get_handler
+    handler = super().get_handler(*args, **options)
+  File "/home/vincent/Downloads/Nathalie/.venv/lib/python3.13/site-packages/django/core/management/commands/runserver.py", line 73, in get_handler
+    return get_internal_wsgi_application()
+  File "/home/vincent/Downloads/Nathalie/.venv/lib/python3.13/site-packages/django/core/servers/basehttp.py", line 50, in get_internal_wsgi_application
+    raise ImproperlyConfigured(
+    ...<2 lines>...
+    ) from err
+django.core.exceptions.ImproperlyConfigured: WSGI application 'config.wsgi.application' could not be loaded; Error importing module.
+/home/vincent/Downloads/Nathalie/cattery/admin.py changed, reloading.
+Performing system checks...
+
+System check identified no issues (0 silenced).
+Watching for file changes with StatReloader
+/home/vincent/Downloads/Nathalie/cattery/models.py changed, reloading.
+Performing system checks...
+
+System check identified no issues (0 silenced).
+October 04, 2025 - 00:32:32
+Django version 5.2.7, using settings 'config.settings'
+Starting development server at http://0.0.0.0:8001/
+Quit the server with CONTROL-C.
+
+WARNING: This is a development server. Do not use it in a production setting. Use a production WSGI or ASGI server instead.
+For more information on production servers see: https://docs.djangoproject.com/en/5.2/howto/deployment/
+Watching for file changes with StatReloader
+/home/vincent/Downloads/Nathalie/cattery/admin.py changed, reloading.
+Performing system checks...
+
+System check identified no issues (0 silenced).
+October 04, 2025 - 00:58:38
+Django version 5.2.7, using settings 'config.settings'
+Starting development server at http://0.0.0.0:8001/
+Quit the server with CONTROL-C.
+
+WARNING: This is a development server. Do not use it in a production setting. Use a production WSGI or ASGI server instead.
+For more information on production servers see: https://docs.djangoproject.com/en/5.2/howto/deployment/
+Watching for file changes with StatReloader
+/home/vincent/Downloads/Nathalie/cattery/views.py changed, reloading.
+Performing system checks...
+
+System check identified no issues (0 silenced).
+October 04, 2025 - 00:58:54
+Django version 5.2.7, using settings 'config.settings'
+Starting development server at http://0.0.0.0:8001/
+Quit the server with CONTROL-C.
+
+WARNING: This is a development server. Do not use it in a production setting. Use a production WSGI or ASGI server instead.
+For more information on production servers see: https://docs.djangoproject.com/en/5.2/howto/deployment/
+Watching for file changes with StatReloader
+/home/vincent/Downloads/Nathalie/cattery/models.py changed, reloading.
+Performing system checks...
+
+System check identified no issues (0 silenced).
+October 04, 2025 - 00:59:10
+Django version 5.2.7, using settings 'config.settings'
+Starting development server at http://0.0.0.0:8001/
+Quit the server with CONTROL-C.
+
+WARNING: This is a development server. Do not use it in a production setting. Use a production WSGI or ASGI server instead.
+For more information on production servers see: https://docs.djangoproject.com/en/5.2/howto/deployment/
+Watching for file changes with StatReloader
+/home/vincent/Downloads/Nathalie/cattery/admin.py changed, reloading.
+Performing system checks...
+
+System check identified no issues (0 silenced).
+October 04, 2025 - 01:06:01
+Django version 5.2.7, using settings 'config.settings'
+Starting development server at http://0.0.0.0:8001/
+Quit the server with CONTROL-C.
+
+WARNING: This is a development server. Do not use it in a production setting. Use a production WSGI or ASGI server instead.
+For more information on production servers see: https://docs.djangoproject.com/en/5.2/howto/deployment/
+Watching for file changes with StatReloader
+/home/vincent/Downloads/Nathalie/config/settings.py changed, reloading.
+Performing system checks...
+
+System check identified no issues (0 silenced).
+
+You have 1 unapplied migration(s). Your project may not work properly until you apply the migrations for app(s): cattery.
+Run 'python manage.py migrate' to apply them.
+October 04, 2025 - 01:06:50
+Django version 5.2.7, using settings 'config.settings'
+Starting development server at http://0.0.0.0:8001/
+Quit the server with CONTROL-C.
+
+WARNING: This is a development server. Do not use it in a production setting. Use a production WSGI or ASGI server instead.
+For more information on production servers see: https://docs.djangoproject.com/en/5.2/howto/deployment/
+Watching for file changes with StatReloader
+/home/vincent/Downloads/Nathalie/config/urls.py changed, reloading.
+Performing system checks...
+
+System check identified no issues (0 silenced).
+October 04, 2025 - 01:15:36
+Django version 5.2.7, using settings 'config.settings'
+Starting development server at http://0.0.0.0:8001/
+Quit the server with CONTROL-C.
+
+WARNING: This is a development server. Do not use it in a production setting. Use a production WSGI or ASGI server instead.
+For more information on production servers see: https://docs.djangoproject.com/en/5.2/howto/deployment/
+Watching for file changes with StatReloader
+/home/vincent/Downloads/Nathalie/cattery/models.py changed, reloading.
+Performing system checks...
+
+System check identified no issues (0 silenced).
+October 04, 2025 - 01:19:12
+Django version 5.2.7, using settings 'config.settings'
+Starting development server at http://0.0.0.0:8001/
+Quit the server with CONTROL-C.
+
+WARNING: This is a development server. Do not use it in a production setting. Use a production WSGI or ASGI server instead.
+For more information on production servers see: https://docs.djangoproject.com/en/5.2/howto/deployment/
+Watching for file changes with StatReloader
+/home/vincent/Downloads/Nathalie/config/settings.py changed, reloading.
+Performing system checks...
+
+System check identified no issues (0 silenced).
+October 04, 2025 - 01:19:22
+Django version 5.2.7, using settings 'config.settings'
+Starting development server at http://0.0.0.0:8001/
+Quit the server with CONTROL-C.
+
+WARNING: This is a development server. Do not use it in a production setting. Use a production WSGI or ASGI server instead.
+For more information on production servers see: https://docs.djangoproject.com/en/5.2/howto/deployment/
+Watching for file changes with StatReloader
+Exception in thread django-main-thread:
+Traceback (most recent call last):
+  File "/usr/lib/python3.13/threading.py", line 1041, in _bootstrap_inner
+    self.run()
+    ~~~~~~~~^^
+  File "/usr/lib/python3.13/threading.py", line 992, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vincent/Downloads/Nathalie/.venv/lib/python3.13/site-packages/django/utils/autoreload.py", line 64, in wrapper
+    fn(*args, **kwargs)
+    ~~^^^^^^^^^^^^^^^^^
+  File "/home/vincent/Downloads/Nathalie/.venv/lib/python3.13/site-packages/django/core/management/commands/runserver.py", line 124, in inner_run
+    autoreload.raise_last_exception()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/vincent/Downloads/Nathalie/.venv/lib/python3.13/site-packages/django/utils/autoreload.py", line 86, in raise_last_exception
+    raise _exception[1]
+  File "/home/vincent/Downloads/Nathalie/.venv/lib/python3.13/site-packages/django/core/management/__init__.py", line 394, in execute
+    autoreload.check_errors(django.setup)()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/vincent/Downloads/Nathalie/.venv/lib/python3.13/site-packages/django/utils/autoreload.py", line 64, in wrapper
+    fn(*args, **kwargs)
+    ~~^^^^^^^^^^^^^^^^^
+  File "/home/vincent/Downloads/Nathalie/.venv/lib/python3.13/site-packages/django/__init__.py", line 24, in setup
+    apps.populate(settings.INSTALLED_APPS)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vincent/Downloads/Nathalie/.venv/lib/python3.13/site-packages/django/apps/registry.py", line 124, in populate
+    app_config.ready()
+    ~~~~~~~~~~~~~~~~^^
+  File "/home/vincent/Downloads/Nathalie/.venv/lib/python3.13/site-packages/allauth/socialaccount/apps.py", line 16, in ready
+    registry.load()
+    ~~~~~~~~~~~~~^^
+  File "/home/vincent/Downloads/Nathalie/.venv/lib/python3.13/site-packages/allauth/socialaccount/providers/__init__.py", line 41, in load
+    provider_module = importlib.import_module(module_name)
+  File "/usr/lib/python3.13/importlib/__init__.py", line 88, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 1026, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "/home/vincent/Downloads/Nathalie/.venv/lib/python3.13/site-packages/allauth/socialaccount/providers/google/provider.py", line 1, in <module>
+    import requests
+ModuleNotFoundError: No module named 'requests'
+/home/vincent/Downloads/Nathalie/cattery/models.py changed, reloading.
+Watching for file changes with StatReloader
+Exception in thread django-main-thread:
+Traceback (most recent call last):
+  File "/usr/lib/python3.13/threading.py", line 1041, in _bootstrap_inner
+    self.run()
+    ~~~~~~~~^^
+  File "/usr/lib/python3.13/threading.py", line 992, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vincent/Downloads/Nathalie/.venv/lib/python3.13/site-packages/django/utils/autoreload.py", line 64, in wrapper
+    fn(*args, **kwargs)
+    ~~^^^^^^^^^^^^^^^^^
+  File "/home/vincent/Downloads/Nathalie/.venv/lib/python3.13/site-packages/django/core/management/commands/runserver.py", line 124, in inner_run
+    autoreload.raise_last_exception()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/vincent/Downloads/Nathalie/.venv/lib/python3.13/site-packages/django/utils/autoreload.py", line 86, in raise_last_exception
+    raise _exception[1]
+  File "/home/vincent/Downloads/Nathalie/.venv/lib/python3.13/site-packages/django/core/management/__init__.py", line 394, in execute
+    autoreload.check_errors(django.setup)()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/vincent/Downloads/Nathalie/.venv/lib/python3.13/site-packages/django/utils/autoreload.py", line 64, in wrapper
+    fn(*args, **kwargs)
+    ~~^^^^^^^^^^^^^^^^^
+  File "/home/vincent/Downloads/Nathalie/.venv/lib/python3.13/site-packages/django/__init__.py", line 24, in setup
+    apps.populate(settings.INSTALLED_APPS)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vincent/Downloads/Nathalie/.venv/lib/python3.13/site-packages/django/apps/registry.py", line 124, in populate
+    app_config.ready()
+    ~~~~~~~~~~~~~~~~^^
+  File "/home/vincent/Downloads/Nathalie/.venv/lib/python3.13/site-packages/allauth/socialaccount/apps.py", line 16, in ready
+    registry.load()
+    ~~~~~~~~~~~~~^^
+  File "/home/vincent/Downloads/Nathalie/.venv/lib/python3.13/site-packages/allauth/socialaccount/providers/__init__.py", line 41, in load
+    provider_module = importlib.import_module(module_name)
+  File "/usr/lib/python3.13/importlib/__init__.py", line 88, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 1026, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "/home/vincent/Downloads/Nathalie/.venv/lib/python3.13/site-packages/allauth/socialaccount/providers/google/provider.py", line 1, in <module>
+    import requests
+ModuleNotFoundError: No module named 'requests'
+/home/vincent/Downloads/Nathalie/cattery/admin.py changed, reloading.
+Watching for file changes with StatReloader
+Exception in thread django-main-thread:
+Traceback (most recent call last):
+  File "/usr/lib/python3.13/threading.py", line 1041, in _bootstrap_inner
+    self.run()
+    ~~~~~~~~^^
+  File "/usr/lib/python3.13/threading.py", line 992, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vincent/Downloads/Nathalie/.venv/lib/python3.13/site-packages/django/utils/autoreload.py", line 64, in wrapper
+    fn(*args, **kwargs)
+    ~~^^^^^^^^^^^^^^^^^
+  File "/home/vincent/Downloads/Nathalie/.venv/lib/python3.13/site-packages/django/core/management/commands/runserver.py", line 124, in inner_run
+    autoreload.raise_last_exception()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/vincent/Downloads/Nathalie/.venv/lib/python3.13/site-packages/django/utils/autoreload.py", line 86, in raise_last_exception
+    raise _exception[1]
+  File "/home/vincent/Downloads/Nathalie/.venv/lib/python3.13/site-packages/django/core/management/__init__.py", line 394, in execute
+    autoreload.check_errors(django.setup)()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/vincent/Downloads/Nathalie/.venv/lib/python3.13/site-packages/django/utils/autoreload.py", line 64, in wrapper
+    fn(*args, **kwargs)
+    ~~^^^^^^^^^^^^^^^^^
+  File "/home/vincent/Downloads/Nathalie/.venv/lib/python3.13/site-packages/django/__init__.py", line 24, in setup
+    apps.populate(settings.INSTALLED_APPS)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vincent/Downloads/Nathalie/.venv/lib/python3.13/site-packages/django/apps/registry.py", line 124, in populate
+    app_config.ready()
+    ~~~~~~~~~~~~~~~~^^
+  File "/home/vincent/Downloads/Nathalie/.venv/lib/python3.13/site-packages/allauth/socialaccount/apps.py", line 16, in ready
+    registry.load()
+    ~~~~~~~~~~~~~^^
+  File "/home/vincent/Downloads/Nathalie/.venv/lib/python3.13/site-packages/allauth/socialaccount/providers/__init__.py", line 41, in load
+    provider_module = importlib.import_module(module_name)
+  File "/usr/lib/python3.13/importlib/__init__.py", line 88, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 1026, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "/home/vincent/Downloads/Nathalie/.venv/lib/python3.13/site-packages/allauth/socialaccount/providers/google/provider.py", line 1, in <module>
+    import requests
+ModuleNotFoundError: No module named 'requests'
+/home/vincent/Downloads/Nathalie/cattery/admin.py changed, reloading.
+Watching for file changes with StatReloader
+Exception in thread django-main-thread:
+Traceback (most recent call last):
+  File "/usr/lib/python3.13/threading.py", line 1041, in _bootstrap_inner
+    self.run()
+    ~~~~~~~~^^
+  File "/usr/lib/python3.13/threading.py", line 992, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vincent/Downloads/Nathalie/.venv/lib/python3.13/site-packages/django/utils/autoreload.py", line 64, in wrapper
+    fn(*args, **kwargs)
+    ~~^^^^^^^^^^^^^^^^^
+  File "/home/vincent/Downloads/Nathalie/.venv/lib/python3.13/site-packages/django/core/management/commands/runserver.py", line 124, in inner_run
+    autoreload.raise_last_exception()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/vincent/Downloads/Nathalie/.venv/lib/python3.13/site-packages/django/utils/autoreload.py", line 86, in raise_last_exception
+    raise _exception[1]
+  File "/home/vincent/Downloads/Nathalie/.venv/lib/python3.13/site-packages/django/core/management/__init__.py", line 394, in execute
+    autoreload.check_errors(django.setup)()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/vincent/Downloads/Nathalie/.venv/lib/python3.13/site-packages/django/utils/autoreload.py", line 64, in wrapper
+    fn(*args, **kwargs)
+    ~~^^^^^^^^^^^^^^^^^
+  File "/home/vincent/Downloads/Nathalie/.venv/lib/python3.13/site-packages/django/__init__.py", line 24, in setup
+    apps.populate(settings.INSTALLED_APPS)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vincent/Downloads/Nathalie/.venv/lib/python3.13/site-packages/django/apps/registry.py", line 124, in populate
+    app_config.ready()
+    ~~~~~~~~~~~~~~~~^^
+  File "/home/vincent/Downloads/Nathalie/.venv/lib/python3.13/site-packages/allauth/socialaccount/apps.py", line 16, in ready
+    registry.load()
+    ~~~~~~~~~~~~~^^
+  File "/home/vincent/Downloads/Nathalie/.venv/lib/python3.13/site-packages/allauth/socialaccount/providers/__init__.py", line 41, in load
+    provider_module = importlib.import_module(module_name)
+  File "/usr/lib/python3.13/importlib/__init__.py", line 88, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 1026, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "/home/vincent/Downloads/Nathalie/.venv/lib/python3.13/site-packages/allauth/socialaccount/providers/google/provider.py", line 1, in <module>
+    import requests
+ModuleNotFoundError: No module named 'requests'
+/home/vincent/Downloads/Nathalie/config/settings.py changed, reloading.
+Watching for file changes with StatReloader
+/home/vincent/Downloads/Nathalie/cattery/apps.py changed, reloading.
+Performing system checks...
+
+System check identified no issues (0 silenced).
+
+You have 6 unapplied migration(s). Your project may not work properly until you apply the migrations for app(s): socialaccount.
+Run 'python manage.py migrate' to apply them.
+October 04, 2025 - 01:31:37
+Django version 5.2.7, using settings 'config.settings'
+Starting development server at http://0.0.0.0:8001/
+Quit the server with CONTROL-C.
+
+WARNING: This is a development server. Do not use it in a production setting. Use a production WSGI or ASGI server instead.
+For more information on production servers see: https://docs.djangoproject.com/en/5.2/howto/deployment/
+Watching for file changes with StatReloader
+/home/vincent/Downloads/Nathalie/cattery/admin.py changed, reloading.
+Performing system checks...
+
+System check identified no issues (0 silenced).
+October 04, 2025 - 01:36:57
+Django version 5.2.7, using settings 'config.settings'
+Starting development server at http://0.0.0.0:8001/
+Quit the server with CONTROL-C.
+
+WARNING: This is a development server. Do not use it in a production setting. Use a production WSGI or ASGI server instead.
+For more information on production servers see: https://docs.djangoproject.com/en/5.2/howto/deployment/
+Watching for file changes with StatReloader
+/home/vincent/Downloads/Nathalie/cattery/admin.py changed, reloading.
+Performing system checks...
+
+System check identified no issues (0 silenced).
+October 04, 2025 - 01:37:21
+Django version 5.2.7, using settings 'config.settings'
+Starting development server at http://0.0.0.0:8001/
+Quit the server with CONTROL-C.
+
+WARNING: This is a development server. Do not use it in a production setting. Use a production WSGI or ASGI server instead.
+For more information on production servers see: https://docs.djangoproject.com/en/5.2/howto/deployment/
+Watching for file changes with StatReloader
+/home/vincent/Downloads/Nathalie/cattery/admin.py changed, reloading.
+Performing system checks...
+
+System check identified no issues (0 silenced).
+October 04, 2025 - 01:38:11
+Django version 5.2.7, using settings 'config.settings'
+Starting development server at http://0.0.0.0:8001/
+Quit the server with CONTROL-C.
+
+WARNING: This is a development server. Do not use it in a production setting. Use a production WSGI or ASGI server instead.
+For more information on production servers see: https://docs.djangoproject.com/en/5.2/howto/deployment/
+Watching for file changes with StatReloader
+/home/vincent/Downloads/Nathalie/config/settings.py changed, reloading.
+Performing system checks...
+
+System check identified no issues (0 silenced).
+October 04, 2025 - 01:39:27
+Django version 5.2.7, using settings 'config.settings'
+Starting development server at http://0.0.0.0:8001/
+Quit the server with CONTROL-C.
+
+WARNING: This is a development server. Do not use it in a production setting. Use a production WSGI or ASGI server instead.
+For more information on production servers see: https://docs.djangoproject.com/en/5.2/howto/deployment/
+Watching for file changes with StatReloader
+Exception in thread django-main-thread:
+Traceback (most recent call last):
+  File "/usr/lib/python3.13/threading.py", line 1041, in _bootstrap_inner
+    self.run()
+    ~~~~~~~~^^
+  File "/usr/lib/python3.13/threading.py", line 992, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vincent/Downloads/Nathalie/.venv/lib/python3.13/site-packages/django/utils/autoreload.py", line 64, in wrapper
+    fn(*args, **kwargs)
+    ~~^^^^^^^^^^^^^^^^^
+  File "/home/vincent/Downloads/Nathalie/.venv/lib/python3.13/site-packages/django/core/management/commands/runserver.py", line 124, in inner_run
+    autoreload.raise_last_exception()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/vincent/Downloads/Nathalie/.venv/lib/python3.13/site-packages/django/utils/autoreload.py", line 86, in raise_last_exception
+    raise _exception[1]
+  File "/home/vincent/Downloads/Nathalie/.venv/lib/python3.13/site-packages/django/core/management/__init__.py", line 394, in execute
+    autoreload.check_errors(django.setup)()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/vincent/Downloads/Nathalie/.venv/lib/python3.13/site-packages/django/utils/autoreload.py", line 64, in wrapper
+    fn(*args, **kwargs)
+    ~~^^^^^^^^^^^^^^^^^
+  File "/home/vincent/Downloads/Nathalie/.venv/lib/python3.13/site-packages/django/__init__.py", line 24, in setup
+    apps.populate(settings.INSTALLED_APPS)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vincent/Downloads/Nathalie/.venv/lib/python3.13/site-packages/django/apps/registry.py", line 124, in populate
+    app_config.ready()
+    ~~~~~~~~~~~~~~~~^^
+  File "/home/vincent/Downloads/Nathalie/.venv/lib/python3.13/site-packages/allauth/socialaccount/apps.py", line 16, in ready
+    registry.load()
+    ~~~~~~~~~~~~~^^
+  File "/home/vincent/Downloads/Nathalie/.venv/lib/python3.13/site-packages/allauth/socialaccount/providers/__init__.py", line 41, in load
+    provider_module = importlib.import_module(module_name)
+  File "/usr/lib/python3.13/importlib/__init__.py", line 88, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 1026, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "/home/vincent/Downloads/Nathalie/.venv/lib/python3.13/site-packages/allauth/socialaccount/providers/google/provider.py", line 7, in <module>
+    from allauth.socialaccount.providers.google.views import GoogleOAuth2Adapter
+  File "/home/vincent/Downloads/Nathalie/.venv/lib/python3.13/site-packages/allauth/socialaccount/providers/google/views.py", line 15, in <module>
+    from allauth.socialaccount.internal import jwtkit
+  File "/home/vincent/Downloads/Nathalie/.venv/lib/python3.13/site-packages/allauth/socialaccount/internal/jwtkit.py", line 6, in <module>
+    import jwt
+ModuleNotFoundError: No module named 'jwt'
+/home/vincent/Downloads/Nathalie/cattery/forms.py changed, reloading.
+Watching for file changes with StatReloader
+/home/vincent/Downloads/Nathalie/cattery/views.py changed, reloading.
+Performing system checks...
+
+System check identified no issues (0 silenced).
+October 04, 2025 - 01:52:56
+Django version 5.2.7, using settings 'config.settings'
+Starting development server at http://0.0.0.0:8001/
+Quit the server with CONTROL-C.
+
+WARNING: This is a development server. Do not use it in a production setting. Use a production WSGI or ASGI server instead.
+For more information on production servers see: https://docs.djangoproject.com/en/5.2/howto/deployment/
+Watching for file changes with StatReloader
+/home/vincent/Downloads/Nathalie/cattery/proxy_models.py changed, reloading.
+Performing system checks...
+
+System check identified no issues (0 silenced).
+October 04, 2025 - 01:53:05
+Django version 5.2.7, using settings 'config.settings'
+Starting development server at http://0.0.0.0:8001/
+Quit the server with CONTROL-C.
+
+WARNING: This is a development server. Do not use it in a production setting. Use a production WSGI or ASGI server instead.
+For more information on production servers see: https://docs.djangoproject.com/en/5.2/howto/deployment/
+Watching for file changes with StatReloader
+/home/vincent/Downloads/Nathalie/cattery/admin.py changed, reloading.
+Performing system checks...
+
+System check identified no issues (0 silenced).
+October 04, 2025 - 01:56:07
+Django version 5.2.7, using settings 'config.settings'
+Starting development server at http://0.0.0.0:8001/
+Quit the server with CONTROL-C.
+
+WARNING: This is a development server. Do not use it in a production setting. Use a production WSGI or ASGI server instead.
+For more information on production servers see: https://docs.djangoproject.com/en/5.2/howto/deployment/
+Watching for file changes with StatReloader
+/home/vincent/Downloads/Nathalie/cattery/admin.py changed, reloading.
+Performing system checks...
+
+System check identified no issues (0 silenced).
+October 04, 2025 - 01:56:22
+Django version 5.2.7, using settings 'config.settings'
+Starting development server at http://0.0.0.0:8001/
+Quit the server with CONTROL-C.
+
+WARNING: This is a development server. Do not use it in a production setting. Use a production WSGI or ASGI server instead.
+For more information on production servers see: https://docs.djangoproject.com/en/5.2/howto/deployment/
+Watching for file changes with StatReloader
+/home/vincent/Downloads/Nathalie/config/settings.py changed, reloading.
+Performing system checks...
+
+System check identified no issues (0 silenced).
+October 04, 2025 - 02:02:38
+Django version 5.2.7, using settings 'config.settings'
+Starting development server at http://0.0.0.0:8001/
+Quit the server with CONTROL-C.
+
+WARNING: This is a development server. Do not use it in a production setting. Use a production WSGI or ASGI server instead.
+For more information on production servers see: https://docs.djangoproject.com/en/5.2/howto/deployment/
+Watching for file changes with StatReloader
+/home/vincent/Downloads/Nathalie/cattery/proxy_models.py changed, reloading.
+Performing system checks...
+
+System check identified no issues (0 silenced).
+October 04, 2025 - 02:06:00
+Django version 5.2.7, using settings 'config.settings'
+Starting development server at http://0.0.0.0:8001/
+Quit the server with CONTROL-C.
+
+WARNING: This is a development server. Do not use it in a production setting. Use a production WSGI or ASGI server instead.
+For more information on production servers see: https://docs.djangoproject.com/en/5.2/howto/deployment/
+Watching for file changes with StatReloader
+/home/vincent/Downloads/Nathalie/cattery/admin.py changed, reloading.
+Performing system checks...
+
+System check identified no issues (0 silenced).
+October 04, 2025 - 02:06:12
+Django version 5.2.7, using settings 'config.settings'
+Starting development server at http://0.0.0.0:8001/
+Quit the server with CONTROL-C.
+
+WARNING: This is a development server. Do not use it in a production setting. Use a production WSGI or ASGI server instead.
+For more information on production servers see: https://docs.djangoproject.com/en/5.2/howto/deployment/
+Watching for file changes with StatReloader
+/home/vincent/Downloads/Nathalie/cattery/admin.py changed, reloading.
+Performing system checks...
+
+System check identified no issues (0 silenced).
+October 04, 2025 - 02:06:30
+Django version 5.2.7, using settings 'config.settings'
+Starting development server at http://0.0.0.0:8001/
+Quit the server with CONTROL-C.
+
+WARNING: This is a development server. Do not use it in a production setting. Use a production WSGI or ASGI server instead.
+For more information on production servers see: https://docs.djangoproject.com/en/5.2/howto/deployment/
+Watching for file changes with StatReloader
+/home/vincent/Downloads/Nathalie/cattery/signals.py changed, reloading.
+Performing system checks...
+
+System check identified no issues (0 silenced).
+October 04, 2025 - 02:10:31
+Django version 5.2.7, using settings 'config.settings'
+Starting development server at http://0.0.0.0:8001/
+Quit the server with CONTROL-C.
+
+WARNING: This is a development server. Do not use it in a production setting. Use a production WSGI or ASGI server instead.
+For more information on production servers see: https://docs.djangoproject.com/en/5.2/howto/deployment/
+Watching for file changes with StatReloader
+/home/vincent/Downloads/Nathalie/cattery/models.py changed, reloading.
+Performing system checks...
+
+System check identified no issues (0 silenced).
+October 04, 2025 - 02:16:36
+Django version 5.2.7, using settings 'config.settings'
+Starting development server at http://0.0.0.0:8001/
+Quit the server with CONTROL-C.
+
+WARNING: This is a development server. Do not use it in a production setting. Use a production WSGI or ASGI server instead.
+For more information on production servers see: https://docs.djangoproject.com/en/5.2/howto/deployment/
+Watching for file changes with StatReloader
+/home/vincent/Downloads/Nathalie/cattery/admin.py changed, reloading.
+Performing system checks...
+
+System check identified no issues (0 silenced).
+October 04, 2025 - 02:21:01
+Django version 5.2.7, using settings 'config.settings'
+Starting development server at http://0.0.0.0:8001/
+Quit the server with CONTROL-C.
+
+WARNING: This is a development server. Do not use it in a production setting. Use a production WSGI or ASGI server instead.
+For more information on production servers see: https://docs.djangoproject.com/en/5.2/howto/deployment/
+Watching for file changes with StatReloader
+/home/vincent/Downloads/Nathalie/cattery/middleware.py changed, reloading.
+Performing system checks...
+
+System check identified no issues (0 silenced).
+October 04, 2025 - 02:21:17
+Django version 5.2.7, using settings 'config.settings'
+Starting development server at http://0.0.0.0:8001/
+Quit the server with CONTROL-C.
+
+WARNING: This is a development server. Do not use it in a production setting. Use a production WSGI or ASGI server instead.
+For more information on production servers see: https://docs.djangoproject.com/en/5.2/howto/deployment/
+Watching for file changes with StatReloader
+/home/vincent/Downloads/Nathalie/config/settings.py changed, reloading.
+Performing system checks...
+
+System check identified no issues (0 silenced).
+October 04, 2025 - 02:21:38
+Django version 5.2.7, using settings 'config.settings'
+Starting development server at http://0.0.0.0:8001/
+Quit the server with CONTROL-C.
+
+WARNING: This is a development server. Do not use it in a production setting. Use a production WSGI or ASGI server instead.
+For more information on production servers see: https://docs.djangoproject.com/en/5.2/howto/deployment/
+Watching for file changes with StatReloader
+/home/vincent/Downloads/Nathalie/cattery/admin.py changed, reloading.
+Performing system checks...
+
+System check identified no issues (0 silenced).
+October 04, 2025 - 02:21:49
+Django version 5.2.7, using settings 'config.settings'
+Starting development server at http://0.0.0.0:8001/
+Quit the server with CONTROL-C.
+
+WARNING: This is a development server. Do not use it in a production setting. Use a production WSGI or ASGI server instead.
+For more information on production servers see: https://docs.djangoproject.com/en/5.2/howto/deployment/
+Watching for file changes with StatReloader
+/home/vincent/Downloads/Nathalie/cattery/signals.py changed, reloading.
+Performing system checks...
+
+System check identified no issues (0 silenced).
+October 04, 2025 - 02:24:02
+Django version 5.2.7, using settings 'config.settings'
+Starting development server at http://0.0.0.0:8001/
+Quit the server with CONTROL-C.
+
+WARNING: This is a development server. Do not use it in a production setting. Use a production WSGI or ASGI server instead.
+For more information on production servers see: https://docs.djangoproject.com/en/5.2/howto/deployment/
+Watching for file changes with StatReloader
+/home/vincent/Downloads/Nathalie/cattery/admin.py changed, reloading.
+Performing system checks...
+
+System check identified no issues (0 silenced).
+October 04, 2025 - 02:24:50
+Django version 5.2.7, using settings 'config.settings'
+Starting development server at http://0.0.0.0:8001/
+Quit the server with CONTROL-C.
+
+WARNING: This is a development server. Do not use it in a production setting. Use a production WSGI or ASGI server instead.
+For more information on production servers see: https://docs.djangoproject.com/en/5.2/howto/deployment/
+Watching for file changes with StatReloader
+/home/vincent/Downloads/Nathalie/cattery/admin.py changed, reloading.
+Performing system checks...
+
+System check identified no issues (0 silenced).
+October 04, 2025 - 02:29:33
+Django version 5.2.7, using settings 'config.settings'
+Starting development server at http://0.0.0.0:8001/
+Quit the server with CONTROL-C.
+
+WARNING: This is a development server. Do not use it in a production setting. Use a production WSGI or ASGI server instead.
+For more information on production servers see: https://docs.djangoproject.com/en/5.2/howto/deployment/
+Watching for file changes with StatReloader
+/home/vincent/Downloads/Nathalie/cattery/models.py changed, reloading.
+Performing system checks...
+
+System check identified no issues (0 silenced).
+October 04, 2025 - 02:32:13
+Django version 5.2.7, using settings 'config.settings'
+Starting development server at http://0.0.0.0:8001/
+Quit the server with CONTROL-C.
+
+WARNING: This is a development server. Do not use it in a production setting. Use a production WSGI or ASGI server instead.
+For more information on production servers see: https://docs.djangoproject.com/en/5.2/howto/deployment/
+Watching for file changes with StatReloader
+/home/vincent/Downloads/Nathalie/cattery/admin.py changed, reloading.
+Performing system checks...
+
+System check identified no issues (0 silenced).
+October 04, 2025 - 02:40:11
+Django version 5.2.7, using settings 'config.settings'
+Starting development server at http://0.0.0.0:8001/
+Quit the server with CONTROL-C.
+
+WARNING: This is a development server. Do not use it in a production setting. Use a production WSGI or ASGI server instead.
+For more information on production servers see: https://docs.djangoproject.com/en/5.2/howto/deployment/
+Watching for file changes with StatReloader
+/home/vincent/Downloads/Nathalie/cattery/admin.py changed, reloading.
+Performing system checks...
+
+System check identified no issues (0 silenced).
+October 04, 2025 - 02:40:28
+Django version 5.2.7, using settings 'config.settings'
+Starting development server at http://0.0.0.0:8001/
+Quit the server with CONTROL-C.
+
+WARNING: This is a development server. Do not use it in a production setting. Use a production WSGI or ASGI server instead.
+For more information on production servers see: https://docs.djangoproject.com/en/5.2/howto/deployment/
+Watching for file changes with StatReloader
+/home/vincent/Downloads/Nathalie/cattery/admin.py changed, reloading.
+Performing system checks...
+
+System check identified no issues (0 silenced).
+October 04, 2025 - 02:40:40
+Django version 5.2.7, using settings 'config.settings'
+Starting development server at http://0.0.0.0:8001/
+Quit the server with CONTROL-C.
+
+WARNING: This is a development server. Do not use it in a production setting. Use a production WSGI or ASGI server instead.
+For more information on production servers see: https://docs.djangoproject.com/en/5.2/howto/deployment/
+Watching for file changes with StatReloader
+/home/vincent/Downloads/Nathalie/cattery/admin.py changed, reloading.
+Performing system checks...
+
+System check identified no issues (0 silenced).
+October 04, 2025 - 02:41:08
+Django version 5.2.7, using settings 'config.settings'
+Starting development server at http://0.0.0.0:8001/
+Quit the server with CONTROL-C.
+
+WARNING: This is a development server. Do not use it in a production setting. Use a production WSGI or ASGI server instead.
+For more information on production servers see: https://docs.djangoproject.com/en/5.2/howto/deployment/
+Watching for file changes with StatReloader
+/home/vincent/Downloads/Nathalie/cattery/models.py changed, reloading.
+Performing system checks...
+
+System check identified no issues (0 silenced).
+October 04, 2025 - 02:51:35
+Django version 5.2.7, using settings 'config.settings'
+Starting development server at http://0.0.0.0:8001/
+Quit the server with CONTROL-C.
+
+WARNING: This is a development server. Do not use it in a production setting. Use a production WSGI or ASGI server instead.
+For more information on production servers see: https://docs.djangoproject.com/en/5.2/howto/deployment/
+Watching for file changes with StatReloader
+/home/vincent/Downloads/Nathalie/cattery/admin.py changed, reloading.
+Performing system checks...
+
+System check identified no issues (0 silenced).
+October 04, 2025 - 03:15:33
+Django version 5.2.7, using settings 'config.settings'
+Starting development server at http://0.0.0.0:8001/
+Quit the server with CONTROL-C.
+
+WARNING: This is a development server. Do not use it in a production setting. Use a production WSGI or ASGI server instead.
+For more information on production servers see: https://docs.djangoproject.com/en/5.2/howto/deployment/
+Watching for file changes with StatReloader
+/home/vincent/Downloads/Nathalie/cattery/views.py changed, reloading.
+Performing system checks...
+
+System check identified no issues (0 silenced).
+October 04, 2025 - 03:15:45
+Django version 5.2.7, using settings 'config.settings'
+Starting development server at http://0.0.0.0:8001/
+Quit the server with CONTROL-C.
+
+WARNING: This is a development server. Do not use it in a production setting. Use a production WSGI or ASGI server instead.
+For more information on production servers see: https://docs.djangoproject.com/en/5.2/howto/deployment/
+Watching for file changes with StatReloader
+/home/vincent/Downloads/Nathalie/cattery/models.py changed, reloading.
+Performing system checks...
+
+System check identified no issues (0 silenced).
+October 04, 2025 - 03:23:08
+Django version 5.2.7, using settings 'config.settings'
+Starting development server at http://0.0.0.0:8001/
+Quit the server with CONTROL-C.
+
+WARNING: This is a development server. Do not use it in a production setting. Use a production WSGI or ASGI server instead.
+For more information on production servers see: https://docs.djangoproject.com/en/5.2/howto/deployment/
+Watching for file changes with StatReloader
+/home/vincent/Downloads/Nathalie/cattery/admin.py changed, reloading.
+Performing system checks...
+
+System check identified no issues (0 silenced).
+October 04, 2025 - 03:27:48
+Django version 5.2.7, using settings 'config.settings'
+Starting development server at http://0.0.0.0:8001/
+Quit the server with CONTROL-C.
+
+WARNING: This is a development server. Do not use it in a production setting. Use a production WSGI or ASGI server instead.
+For more information on production servers see: https://docs.djangoproject.com/en/5.2/howto/deployment/
+Watching for file changes with StatReloader
+/home/vincent/Downloads/Nathalie/cattery/views.py changed, reloading.
+Performing system checks...
+
+System check identified no issues (0 silenced).
+October 04, 2025 - 03:27:56
+Django version 5.2.7, using settings 'config.settings'
+Starting development server at http://0.0.0.0:8001/
+Quit the server with CONTROL-C.
+
+WARNING: This is a development server. Do not use it in a production setting. Use a production WSGI or ASGI server instead.
+For more information on production servers see: https://docs.djangoproject.com/en/5.2/howto/deployment/
+Watching for file changes with StatReloader
+/home/vincent/Downloads/Nathalie/cattery/views.py changed, reloading.
+Performing system checks...
+
+System check identified no issues (0 silenced).
+October 04, 2025 - 03:28:06
+Django version 5.2.7, using settings 'config.settings'
+Starting development server at http://0.0.0.0:8001/
+Quit the server with CONTROL-C.
+
+WARNING: This is a development server. Do not use it in a production setting. Use a production WSGI or ASGI server instead.
+For more information on production servers see: https://docs.djangoproject.com/en/5.2/howto/deployment/
+Watching for file changes with StatReloader
+/home/vincent/Downloads/Nathalie/cattery/views.py changed, reloading.
+Performing system checks...
+
+System check identified no issues (0 silenced).
+October 04, 2025 - 03:31:45
+Django version 5.2.7, using settings 'config.settings'
+Starting development server at http://0.0.0.0:8001/
+Quit the server with CONTROL-C.
+
+WARNING: This is a development server. Do not use it in a production setting. Use a production WSGI or ASGI server instead.
+For more information on production servers see: https://docs.djangoproject.com/en/5.2/howto/deployment/
+Watching for file changes with StatReloader
+/home/vincent/Downloads/Nathalie/cattery/views.py changed, reloading.
+Performing system checks...
+
+System check identified no issues (0 silenced).
+October 04, 2025 - 03:45:13
+Django version 5.2.7, using settings 'config.settings'
+Starting development server at http://0.0.0.0:8001/
+Quit the server with CONTROL-C.
+
+WARNING: This is a development server. Do not use it in a production setting. Use a production WSGI or ASGI server instead.
+For more information on production servers see: https://docs.djangoproject.com/en/5.2/howto/deployment/
+Watching for file changes with StatReloader
+/home/vincent/Downloads/Nathalie/cattery/admin.py changed, reloading.
+Performing system checks...
+
+System check identified no issues (0 silenced).
+October 04, 2025 - 03:49:57
+Django version 5.2.7, using settings 'config.settings'
+Starting development server at http://0.0.0.0:8001/
+Quit the server with CONTROL-C.
+
+WARNING: This is a development server. Do not use it in a production setting. Use a production WSGI or ASGI server instead.
+For more information on production servers see: https://docs.djangoproject.com/en/5.2/howto/deployment/
+Watching for file changes with StatReloader
+/home/vincent/Downloads/Nathalie/cattery/urls.py changed, reloading.
+Performing system checks...
+
+System check identified no issues (0 silenced).
+October 04, 2025 - 03:50:31
+Django version 5.2.7, using settings 'config.settings'
+Starting development server at http://0.0.0.0:8001/
+Quit the server with CONTROL-C.
+
+WARNING: This is a development server. Do not use it in a production setting. Use a production WSGI or ASGI server instead.
+For more information on production servers see: https://docs.djangoproject.com/en/5.2/howto/deployment/
+Watching for file changes with StatReloader
+Exception in thread django-main-thread:
+Traceback (most recent call last):
+  File "/usr/lib/python3.13/threading.py", line 1041, in _bootstrap_inner
+    self.run()
+    ~~~~~~~~^^
+  File "/usr/lib/python3.13/threading.py", line 992, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vincent/Downloads/Nathalie/.venv/lib/python3.13/site-packages/django/utils/autoreload.py", line 64, in wrapper
+    fn(*args, **kwargs)
+    ~~^^^^^^^^^^^^^^^^^
+  File "/home/vincent/Downloads/Nathalie/.venv/lib/python3.13/site-packages/django/core/management/commands/runserver.py", line 134, in inner_run
+    self.check(**check_kwargs)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/home/vincent/Downloads/Nathalie/.venv/lib/python3.13/site-packages/django/core/management/base.py", line 492, in check
+    all_issues = checks.run_checks(
+        app_configs=app_configs,
+    ...<2 lines>...
+        databases=databases,
+    )
+  File "/home/vincent/Downloads/Nathalie/.venv/lib/python3.13/site-packages/django/core/checks/registry.py", line 89, in run_checks
+    new_errors = check(app_configs=app_configs, databases=databases)
+  File "/home/vincent/Downloads/Nathalie/.venv/lib/python3.13/site-packages/django/core/checks/urls.py", line 16, in check_url_config
+    return check_resolver(resolver)
+  File "/home/vincent/Downloads/Nathalie/.venv/lib/python3.13/site-packages/django/core/checks/urls.py", line 26, in check_resolver
+    return check_method()
+  File "/home/vincent/Downloads/Nathalie/.venv/lib/python3.13/site-packages/django/urls/resolvers.py", line 531, in check
+    for pattern in self.url_patterns:
+                   ^^^^^^^^^^^^^^^^^
+  File "/home/vincent/Downloads/Nathalie/.venv/lib/python3.13/site-packages/django/utils/functional.py", line 47, in __get__
+    res = instance.__dict__[self.name] = self.func(instance)
+                                         ~~~~~~~~~^^^^^^^^^^
+  File "/home/vincent/Downloads/Nathalie/.venv/lib/python3.13/site-packages/django/urls/resolvers.py", line 718, in url_patterns
+    patterns = getattr(self.urlconf_module, "urlpatterns", self.urlconf_module)
+                       ^^^^^^^^^^^^^^^^^^^
+  File "/home/vincent/Downloads/Nathalie/.venv/lib/python3.13/site-packages/django/utils/functional.py", line 47, in __get__
+    res = instance.__dict__[self.name] = self.func(instance)
+                                         ~~~~~~~~~^^^^^^^^^^
+  File "/home/vincent/Downloads/Nathalie/.venv/lib/python3.13/site-packages/django/urls/resolvers.py", line 711, in urlconf_module
+    return import_module(self.urlconf_name)
+  File "/usr/lib/python3.13/importlib/__init__.py", line 88, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 1026, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "/home/vincent/Downloads/Nathalie/config/urls.py", line 9, in <module>
+    path('', include('magicmeow.urls')),
+             ~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/vincent/Downloads/Nathalie/.venv/lib/python3.13/site-packages/django/urls/conf.py", line 39, in include
+    urlconf_module = import_module(urlconf_module)
+  File "/usr/lib/python3.13/importlib/__init__.py", line 88, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 1026, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "/home/vincent/Downloads/Nathalie/magicmeow/urls.py", line 1, in <module>
+    from cattery.urls import urlpatterns  # re-export
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vincent/Downloads/Nathalie/cattery/urls.py", line 9, in <module>
+    path('kat/<int:pk>/uitschrijven/', views.cat_unsubscribe, name='cat_unsubscribe'),
+                                       ^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'cattery.views' has no attribute 'cat_unsubscribe'
+/home/vincent/Downloads/Nathalie/cattery/views.py changed, reloading.
+Performing system checks...
+
+Watching for file changes with StatReloader
+/home/vincent/Downloads/Nathalie/cattery/views.py changed, reloading.
+Performing system checks...
+
+System check identified no issues (0 silenced).
+October 04, 2025 - 04:04:48
+Django version 5.2.7, using settings 'config.settings'
+Starting development server at http://0.0.0.0:8001/
+Quit the server with CONTROL-C.
+
+WARNING: This is a development server. Do not use it in a production setting. Use a production WSGI or ASGI server instead.
+For more information on production servers see: https://docs.djangoproject.com/en/5.2/howto/deployment/
+Watching for file changes with StatReloader
